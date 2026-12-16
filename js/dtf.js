@@ -208,17 +208,23 @@ function traerAdentro(){
 
 /* ===== medida en vivo sobre el diseño elegido ===== */
 function pintarMedida(){
-  var m=$('#medida'),a=sel();
-  if(!m)return;
-  if(!a){m.hidden=true;return}
-  var multi=a.type==='activeSelection',r=rectOf(a);
-  var w=multi?r.w:a.getScaledWidth(),h=multi?r.h:a.getScaledHeight();
-  m.textContent=fmtCm(w)+' × '+fmtCm(h)+' cm';
-  m.hidden=false;
-  var half=m.offsetWidth/2+4, x=Math.min(Math.max((r.l+r.w/2)*Z,half),W*Z-half);
+  var mw=$('#medW'),mh=$('#medH'),a=sel();
+  if(!mw||!mh)return;
+  if(!a){mw.hidden=true;mh.hidden=true;return}
+  var r=rectOf(a);
+  mw.textContent='↔ '+fmtCm(r.w)+' cm';
+  mh.textContent='↕ '+fmtCm(r.h)+' cm';
+  mw.hidden=false;mh.hidden=false;
+  /* ancho: debajo del diseño, centrado (arriba si no hay lugar) */
+  var half=mw.offsetWidth/2+4, x=Math.min(Math.max((r.l+r.w/2)*Z,half),W*Z-half);
   var y=(r.t+r.h)*Z+12;
   if(y+30>L*Z)y=Math.max(4,r.t*Z-36);
-  m.style.left=x+'px';m.style.top=y+'px';
+  mw.style.left=x+'px';mw.style.top=y+'px';
+  /* alto: a la derecha del diseño, centrado (a la izquierda si no hay lugar) */
+  var cy=Math.min(Math.max((r.t+r.h/2)*Z,14),L*Z-14), rx=(r.l+r.w)*Z+12;
+  var izq=rx+mh.offsetWidth>W*Z+34;
+  mh.classList.toggle('izq',izq);
+  mh.style.left=(izq?Math.max(r.l*Z-12,mh.offsetWidth+4):rx)+'px';mh.style.top=cy+'px';
 }
 ['selection:created','selection:updated','selection:cleared','object:moving','object:scaling','object:rotating','object:modified','object:removed','after:render'].forEach(function(ev){canvas.on(ev,pintarMedida)});
 
