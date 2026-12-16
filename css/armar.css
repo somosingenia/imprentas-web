@@ -20,3 +20,4 @@ html.entra .veil{display:flex}
 }
 
 img.veil-t{height:clamp(90px,24vh,220px);width:auto;max-width:70vw;object-fit:contain;filter:brightness(0);padding:0}
+html[data-i="tpc"] .vl-g,html:not([data-i="tpc"]) .vl-t{display:none}
