@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" data-i="grafic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Armá tu DTF — Imprenta Grafic y The Print Club</title>
-<meta name="description" content="Armá tu lienzo de DTF: elegí diseños, ponelos en el tamaño que quieras y mandalo a presupuesto e impresión.">
+<title>Armá tu propio DTF | Imprenta Grafic y The Print Club</title>
+<meta name="description" content="Elegí tus diseños, armá tu lienzo de DTF y mandalo a imprimir en Imprenta Grafic o The Print Club.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,300 +19,297 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --acc:#A94097; --acc2:#F18851; --bg:#000; --card:#0f0f14; --card2:#16161d; --line:rgba(255,255,255,.1);
-  --txt:#f4f2f5; --mut:#a9a5ae; --bad:#ff5a5f; --ok:#4cd68a;
-  --grad:linear-gradient(90deg,var(--acc),var(--acc2));
-  --ff-h:'Montserrat','Segoe UI',Arial,sans-serif; --ff-b:'Roboto','Segoe UI',Arial,sans-serif;
-  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
-  --hdr:58px; --bar:46px;
-}
-/* The Print Club: negro y dorado */
-html[data-i="tpc"]{ --acc:#C9A227; --acc2:#F0D36B; --bg:#0a0a0a; --card:#121212; --card2:#1a1a1a; }
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{background:var(--bg);color:var(--txt);font-family:var(--ff-b);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-input,select{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--ff-h);text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
-img{display:block;max-width:100%}
-[hidden]{display:none!important}
-::selection{background:var(--acc);color:#000}
-.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3}
-.aura i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:var(--acc)}
-.aura i:nth-child(2){width:36vmax;height:36vmax;right:-12vmax;bottom:-10vmax;background:var(--acc2);opacity:.14}
-
-/* ---------- botones ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-family:var(--ff-h);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:transform .16s,box-shadow .16s,background .16s;white-space:nowrap}
-.btn:active{transform:scale(.96)}
-.btn-fill{background:var(--grad);color:#000;box-shadow:0 0 22px color-mix(in srgb,var(--acc) 45%,transparent)}
-.btn-line{border:1.5px solid color-mix(in srgb,var(--acc) 70%,#fff 0%);color:var(--txt)}
-.btn-line:hover{background:color-mix(in srgb,var(--acc) 22%,transparent)}
-.btn-ghost{background:rgba(255,255,255,.07)}
-.btn-ghost:hover{background:rgba(255,255,255,.13)}
-.btn.sm{min-height:38px;padding:0 13px;font-size:.74rem}
-.btn[disabled]{opacity:.4;pointer-events:none}
-.btn.bad{background:rgba(255,90,95,.14);color:#ff8a8e}
-
-/* ---------- portada: elegir imprenta ---------- */
-#portada{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + var(--safe-t)) 20px calc(24px + var(--safe-b));overflow:auto;transition:opacity .5s ease,visibility .5s}
-#portada.off{opacity:0;visibility:hidden;pointer-events:none}
-#portada::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 40vmax at 15% 10%,rgba(169,64,151,.45),transparent 60%),radial-gradient(50vmax 40vmax at 90% 95%,rgba(201,162,39,.3),transparent 60%)}
-.p-eyebrow{font-family:var(--ff-h);font-weight:700;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:#F18851}
-#portada h1{font-size:clamp(2rem,7vw,4rem);margin:14px 0 10px;text-align:center}
-#portada h1 em{font-style:normal;background:linear-gradient(90deg,#A94097,#F18851);-webkit-background-clip:text;background-clip:text;color:transparent}
-.p-sub{color:var(--mut);text-align:center;max-width:34rem;margin-bottom:30px}
-.p-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(820px,100%)}
-@media(max-width:640px){.p-cards{grid-template-columns:1fr}}
-.p-card{position:relative;border-radius:22px;padding:30px 22px 24px;background:#0c0c10;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
-.p-card:hover{transform:translateY(-4px)}
-.p-card.g:hover{border-color:#A94097;box-shadow:0 0 40px rgba(169,64,151,.45)}
-.p-card.t:hover{border-color:#C9A227;box-shadow:0 0 40px rgba(201,162,39,.4)}
-.p-card img{height:92px;width:auto;object-fit:contain}
-.p-card b{font-family:var(--ff-h);font-size:1.25rem;text-transform:uppercase}
-.p-card span{color:var(--mut);font-size:.92rem}
-.p-card .go{margin-top:6px}
-.p-card.g .go{background:linear-gradient(90deg,#A94097,#F18851);color:#000}
-.p-card.t .go{background:linear-gradient(90deg,#C9A227,#F0D36B);color:#000}
-
-/* ---------- cabecera ---------- */
-header.top{position:sticky;top:0;z-index:20;height:calc(var(--hdr) + var(--safe-t));padding-top:var(--safe-t);background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .in{height:var(--hdr);display:flex;align-items:center;gap:12px;padding:0 16px;max-width:1700px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand img{height:36px;width:auto}
-.brand .t{font-family:var(--ff-h);font-weight:800;font-size:.95rem;text-transform:uppercase;line-height:1}
-.brand .t small{display:block;font-size:.62rem;font-weight:600;color:var(--acc2);letter-spacing:.2em;margin-top:3px}
-.top .sp{flex:1}
-.top .btn.sm{flex:none}
-
-/* ---------- editor ---------- */
-.app{display:grid;grid-template-columns:310px minmax(0,1fr) 290px;gap:0;height:calc(100dvh - var(--hdr) - var(--safe-t) - var(--bar));max-width:1700px;margin:0 auto}
-.lib,.insp{background:rgba(15,15,20,.7);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
-.lib{border-right:1px solid var(--line)}
-.insp{border-left:1px solid var(--line)}
-.stage-wrap{display:flex;flex-direction:column;min-width:0;min-height:0}
-.tools{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
-.tools .grp{display:flex;gap:6px;align-items:center}
-.stage{flex:1;min-height:0;overflow:auto;padding:26px 22px 40px 44px;background:rgba(255,255,255,.015);scrollbar-width:thin}
-.stage.dropping{outline:2px dashed var(--acc);outline-offset:-8px}
-#sheetbox{width:max-content;margin:0 auto;position:relative}
-#sheet{position:relative;box-shadow:0 0 0 1.5px var(--acc),0 0 40px color-mix(in srgb,var(--acc) 30%,transparent);--z:1}
-#sheet.bg-check{background-color:#cfcfd4;background-image:linear-gradient(45deg,#b5b5bb 25%,transparent 25%,transparent 75%,#b5b5bb 75%),linear-gradient(45deg,#b5b5bb 25%,transparent 25%,transparent 75%,#b5b5bb 75%);background-size:16px 16px;background-position:0 0,8px 8px}
-#sheet.bg-white{background:#fff}
-#sheet.bg-black{background:#0b0b0b}
-#sheet.bg-gray{background:#6f7480}
-#grid{position:absolute;inset:0;pointer-events:none;z-index:2;background-image:linear-gradient(to bottom,rgba(128,128,140,.55) 1px,transparent 1px);background-size:100% calc(var(--z)*100px)}
-#rl{position:absolute;left:-40px;top:0;width:36px;height:100%;pointer-events:none}
-#rl span{position:absolute;right:2px;transform:translateY(-50%);font:600 11px var(--ff-h);color:var(--mut)}
-#wl{position:absolute;left:0;right:0;top:-22px;text-align:center;font:700 11px var(--ff-h);color:var(--acc2);letter-spacing:.1em;pointer-events:none}
-.canvas-container{position:relative!important;z-index:3}
-.hint{font-size:.82rem;color:var(--mut)}
-.sec-t{font-family:var(--ff-h);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);font-size:.82rem;font-weight:500;min-height:34px}
-.chip.on{background:var(--grad);color:#000;font-weight:700}
-.inp{width:100%;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card2);border:1.5px solid var(--line);font-size:16px;outline:none}
-.inp:focus{border-color:var(--acc)}
-textarea.inp{padding:10px 14px;min-height:72px;resize:vertical}
-.items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.it{position:relative;aspect-ratio:1;border-radius:12px;background:#d9d9de;overflow:hidden;border:1.5px solid transparent;display:flex;align-items:center;justify-content:center;transition:transform .14s,border-color .14s;cursor:grab}
-.it.dark{background:#2a2a30}
-.it:hover{border-color:var(--acc);transform:scale(1.03)}
-.it:active{transform:scale(.95)}
-.it img{width:84%;height:84%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.it small{position:absolute;left:0;right:0;bottom:0;padding:12px 4px 4px;font-size:.62rem;font-weight:700;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.up{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:16px 12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--acc) 70%,transparent);cursor:pointer;background:color-mix(in srgb,var(--acc) 8%,transparent)}
-.up b{font-family:var(--ff-h);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
-.up small{color:var(--mut);font-size:.78rem}
-.up input{display:none}
-.fld{display:flex;flex-direction:column;gap:5px}
-.fld label{font-size:.76rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.num{display:flex;align-items:center;gap:6px}
-.num .inp{text-align:center;padding:0 6px}
-.num span{font-size:.8rem;color:var(--mut)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.warn{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,90,95,.12);border:1px solid rgba(255,90,95,.35);font-size:.84rem;color:#ffb0b3}
-.warn.info{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--mut)}
-.warn button{margin-top:6px;text-decoration:underline;color:inherit;font-weight:700;display:block}
-.bar{height:var(--bar);display:flex;align-items:center;gap:18px;padding:0 16px calc(0px + var(--safe-b));border-top:1px solid var(--line);background:rgba(0,0,0,.8);font-size:.86rem;max-width:100%;overflow-x:auto;white-space:nowrap}
-.bar b{color:var(--acc2);font-family:var(--ff-h)}
-.bar .sp{flex:1}
-.tabs-m{display:none}
-.lk{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--mut)}
-
-/* ---------- modales ---------- */
-.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
-.ov.on{opacity:1;visibility:visible}
-.mbox{width:min(520px,100%);max-height:92dvh;overflow:auto;background:var(--card);border:1.5px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 50px color-mix(in srgb,var(--acc) 30%,transparent)}
-.mbox h2{font-size:1.4rem}
-.mbox .x{align-self:flex-end;margin:-8px -8px -6px 0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08)}
-.steps{margin:0;padding-left:20px;color:var(--mut);font-size:.92rem;display:flex;flex-direction:column;gap:5px}
-.toast{position:fixed;left:50%;bottom:calc(70px + var(--safe-b));transform:translate(-50%,20px);z-index:80;background:#1b1b22;border:1px solid var(--line);padding:11px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:92vw;text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.busy{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.78);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:var(--ff-h);text-transform:uppercase;letter-spacing:.08em}
-.busy.on{display:flex}
-.spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--acc);animation:sp 0.8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-
-/* ---------- celular ---------- */
-@media(max-width:899px){
-  .app{display:flex;flex-direction:column;height:auto}
-  .stage-wrap{height:auto;order:1}
-  .tabs-m{order:2}.lib,.insp{order:3}
-  .tools{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
-  .tools .grp{flex:none}
-  .tools .hint{display:none}
-  .stage{flex:none;height:54dvh;padding:26px 12px 22px 40px}
-  .tabs-m{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
-  .tabs-m button{flex:1}
-  .lib,.insp{border:0;overflow:visible;padding:14px 14px 80px}
-  body[data-tab="lib"] .insp,body[data-tab="aju"] .lib{display:none}
-  .bar{position:sticky;bottom:0;z-index:15;padding-bottom:var(--safe-b);height:calc(var(--bar) + var(--safe-b))}
-  .items{grid-template-columns:repeat(4,1fr)}
-  .brand .t small{display:none}
-  .top .in{gap:8px;padding:0 12px}
-  #bEnviarTop{display:none}
-  .brand .t{font-size:.8rem}
-  .brand img{height:32px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+<script>
+/* piel y animaciones: se deciden antes de pintar para que no haya saltos */
+(function(){
+  var d=document.documentElement,i=null;
+  try{var q=new URLSearchParams(location.search).get('i');i=(q==='grafic'||q==='tpc')?q:localStorage.getItem('dtf_imprenta')}catch(e){}
+  if(i==='grafic'||i==='tpc'){d.setAttribute('data-i',i);d.setAttribute('data-elegida','1')}
+  var quieto=false;try{quieto=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]quieto=1/.test(location.search)}catch(e){}
+  d.classList.add(quieto?'quieto':'anim');
+})();
+</script>
+<link rel="stylesheet" href="css/web.css?v=3">
+<link rel="stylesheet" href="css/dtf.css?v=2">
 </head>
-<body data-tab="lib">
-<div class="aura" aria-hidden="true"><i></i><i></i></div>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<!-- ===== portada: elegir imprenta ===== -->
+<!-- ============ portada: elegir imprenta ============ -->
 <section id="portada" aria-label="Elegí tu imprenta">
-  <div class="p-eyebrow">DTF a medida</div>
-  <h1>Armá tu <em>propio DTF</em></h1>
-  <p class="p-sub">Elegí los diseños que te gustan, ponelos en el tamaño que quieras y mandalo a imprimir. Primero elegí en qué imprenta lo vas a hacer.</p>
-  <div class="p-cards">
-    <button class="p-card g" data-pick="grafic" type="button">
-      <img src="img/grafic-logo.png" alt="">
-      <b>Imprenta Grafic</b>
-      <span>Dándolo todo. Tus ideas impresas.</span>
-      <span class="btn go">Entrar</span>
-    </button>
-    <button class="p-card t" data-pick="tpc" type="button">
-      <img src="img/tpc-logo.png" alt="">
-      <b>The Print Club</b>
-      <span>Impresión y merch con terminación de primera.</span>
-      <span class="btn go">Entrar</span>
-    </button>
+  <div class="pt-glow g" aria-hidden="true"></div><div class="pt-glow t" aria-hidden="true"></div>
+  <div class="pt-in">
+    <div class="eyebrow pt-a" style="--d:.05s">DTF a medida</div>
+    <h1 class="pt-a" style="--d:.15s">Armá tu <em>propio DTF</em></h1>
+    <p class="pt-sub pt-a" style="--d:.25s">Elegí los diseños que te gustan, ponelos en el tamaño que quieras y mandalo a imprimir. Primero elegí en qué imprenta lo querés hacer.</p>
+    <div class="pt-cards">
+      <button class="pt-card g pt-a" style="--d:.35s" data-pick="grafic" type="button">
+        <span class="pt-logo"><img src="img/grafic-logo.png" alt=""></span>
+        <b>Imprenta Grafic</b>
+        <span>Dándolo todo. Tus ideas impresas.</span>
+        <span class="btn go">Entrar</span>
+      </button>
+      <button class="pt-card t pt-a" style="--d:.45s" data-pick="tpc" type="button">
+        <span class="pt-logo"><img src="img/tpc-logo.png" alt=""></span>
+        <b>The Print Club</b>
+        <span>Impresiones, merch e indumentaria a pedido.</span>
+        <span class="btn go">Entrar</span>
+      </button>
+    </div>
   </div>
 </section>
 
-<header class="top">
-  <div class="in">
-    <div class="brand"><img id="bLogo" src="img/grafic-logo.png" alt=""><div class="t"><span id="bName">Imprenta Grafic</span><small>ARMÁ TU DTF</small></div></div>
-    <div class="sp"></div>
-    <button class="btn btn-ghost sm" id="bCambiar" type="button">Cambiar imprenta</button>
-    <button class="btn btn-fill sm" id="bEnviarTop" type="button">Enviar a presupuesto</button>
+<!-- ============ cabecera ============ -->
+<header id="hdr">
+  <div class="wrap hd">
+    <a href="#inicio" class="brand" data-go><img data-imp-logo src="img/grafic-logo.png" alt=""><span data-imp-nombre>Imprenta Grafic</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-go>Inicio</a>
+      <a href="#como" data-go>Cómo funciona</a>
+      <a href="#armar" data-go>Armá tu DTF</a>
+      <a href="#datos" data-go>Datos</a>
+      <a href="#preguntas" data-go>Preguntas</a>
+    </nav>
+    <div class="hd-r">
+      <button class="btn btn-ghost sm" id="bCambiar" type="button">Cambiar imprenta</button>
+      <a class="btn btn-fill sm" href="#armar" data-go>Armá tu DTF</a>
+    </div>
   </div>
 </header>
 
-<main class="app">
-  <div class="tabs-m" id="tabsM">
-    <button class="chip on" data-tab="lib" type="button">Diseños</button>
-    <button class="chip" data-tab="aju" type="button">Ajustes</button>
+<main>
+<!-- ============ inicio ============ -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow" data-r><span data-imp-nombre>Imprenta Grafic</span>&nbsp;·&nbsp;DTF&nbsp;a&nbsp;medida</div>
+      <h1 class="hero-h">
+        <span class="hl"><span class="hl-i g-hi">Tu DTF,</span></span>
+        <span class="hl"><span class="hl-i">armado por vos.</span></span>
+      </h1>
+      <p class="lead" data-r>Elegí los diseños, dales el tamaño que quieras y acomodalos en tu lienzo de 57 cm de ancho. Nosotros lo imprimimos.</p>
+      <div class="hero-cta" data-r>
+        <a href="#armar" data-go class="btn btn-fill">Armá tu lienzo</a>
+        <a href="#como" data-go class="btn btn-line">Cómo funciona</a>
+      </div>
+      <ul class="chips" data-r>
+        <li class="chip"><i></i>57 cm de ancho</li>
+        <li class="chip"><i></i>Desde 1 metro</li>
+        <li class="chip"><i></i>Seguimos por WhatsApp</li>
+      </ul>
+    </div>
+    <div class="hero-vis" aria-hidden="true">
+      <div class="roll hero-roll" id="heroRoll">
+        <span class="roll-w">57 cm</span>
+        <img class="rd" style="left:8%;top:5%;width:36%" src="disenos/dep-3.svg" alt="">
+        <img class="rd" style="left:50%;top:7%;width:40%" src="disenos/est-1.svg" alt="">
+        <img class="rd" style="left:6%;top:30%;width:44%" src="disenos/fue-1.svg" alt="">
+        <img class="rd" style="left:54%;top:32%;width:36%" src="disenos/dep-1.svg" alt="">
+        <img class="rd" style="left:10%;top:58%;width:38%" src="disenos/dep-2.svg" alt="">
+        <img class="rd" style="left:52%;top:58%;width:40%" src="disenos/nat-2.svg" alt="">
+        <img class="rd" style="left:30%;top:80%;width:40%" src="disenos/est-3.svg" alt="">
+        <span class="roll-h">1 m</span>
+      </div>
+      <div class="hero-orb o1"></div><div class="hero-orb o2"></div>
+    </div>
   </div>
+  <div class="scrollcue" aria-hidden="true"><span>Seguí bajando</span><i></i></div>
+</section>
 
-  <!-- biblioteca -->
-  <aside class="lib" id="lib">
-    <div class="sec-t">Diseños</div>
-    <input class="inp" id="qLib" type="search" placeholder="Buscar diseño" autocomplete="off">
-    <div class="chips" id="cats"></div>
-    <div class="items" id="items"></div>
-    <div class="hint" id="libVacio" hidden>No encontramos diseños con eso.</div>
-    <label class="up">
-      <b>Subir mi diseño</b>
-      <small>PNG, JPG, WEBP o SVG. Mejor PNG con fondo transparente.</small>
-      <input type="file" id="upFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple>
-    </label>
-    <div class="hint">Tocá un diseño para sumarlo al lienzo, o arrastralo hasta donde lo quieras.</div>
-  </aside>
-
-  <!-- lienzo -->
-  <section class="stage-wrap">
-    <div class="tools">
-      <div class="grp">
-        <button class="btn btn-ghost sm" id="bUndo" type="button" title="Deshacer (Ctrl+Z)">Deshacer</button>
-        <button class="btn btn-ghost sm" id="bRedo" type="button" title="Rehacer (Ctrl+Y)">Rehacer</button>
+<!-- ============ cómo funciona (escena con scroll) ============ -->
+<section class="scene" id="como" aria-label="Cómo funciona">
+  <div class="scene-pin">
+    <div class="wrap scene-grid">
+      <div class="scene-text">
+        <div class="eyebrow">Cómo funciona</div>
+        <div class="phases">
+          <article class="ph on" data-p="0"><span class="pn">Paso 1</span><h2>Elegí tus diseños</h2><p>Mirá la biblioteca por categoría o subí tu propio diseño. Con un toque, o arrastrando, lo sumás a tu lienzo.</p></article>
+          <article class="ph" data-p="1"><span class="pn">Paso 2</span><h2>Armá tu lienzo</h2><p>Cambiales el tamaño en centímetros, duplicalos, giralos y acomodalos hasta llenar el metro. Si querés más, el lienzo se alarga.</p></article>
+          <article class="ph" data-p="2"><span class="pn">Paso 3</span><h2>Mandalo a imprimir</h2><p>Con un botón nos llega tu lienzo en PDF, a tamaño real. Seguimos por WhatsApp con el presupuesto, el alias y el comprobante.</p></article>
+        </div>
+        <div class="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       </div>
-      <div class="grp">
-        <button class="btn btn-ghost sm" id="bZm" type="button" aria-label="Alejar">−</button>
-        <button class="btn btn-ghost sm" id="bFit" type="button">Ver todo</button>
-        <button class="btn btn-ghost sm" id="bZp" type="button" aria-label="Acercar">+</button>
-      </div>
-      <div class="grp" id="bgChips">
-        <span class="hint">Vista sobre:</span>
-        <button class="chip on" data-bg="check" type="button">Transparente</button>
-        <button class="chip" data-bg="white" type="button">Blanca</button>
-        <button class="chip" data-bg="black" type="button">Negra</button>
-        <button class="chip" data-bg="gray" type="button">Gris</button>
+      <div class="scene-stage" id="scStage" aria-hidden="true">
+        <div class="sc-lib"><b>Diseños</b></div>
+        <div class="sc-roll"><span>57 × 100 cm</span><div class="sc-print"></div></div>
+        <img class="sc-it" data-k="0" src="disenos/est-1.svg" alt="">
+        <img class="sc-it" data-k="1" src="disenos/fue-1.svg" alt="">
+        <img class="sc-it" data-k="2" src="disenos/dep-1.svg" alt="">
+        <img class="sc-it" data-k="3" src="disenos/dep-2.svg" alt="">
+        <img class="sc-it" data-k="4" src="disenos/dep-3.svg" alt="">
+        <img class="sc-it" data-k="5" src="disenos/nat-2.svg" alt="">
+        <img class="sc-it" data-k="6" src="disenos/est-3.svg" alt="">
+        <img class="sc-it" data-k="7" src="disenos/fue-2.svg" alt="">
+        <img class="sc-it" data-k="8" src="disenos/nat-1.svg" alt="">
+        <div class="sc-ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.500"/></svg>Listo para imprimir</div>
       </div>
     </div>
-    <div class="stage" id="stage">
-      <div id="sheetbox">
-        <div id="wl">57 CM</div>
-        <div id="rl"></div>
-        <div id="sheet" class="bg-check"><canvas id="c"></canvas><div id="grid"></div></div>
+  </div>
+</section>
+
+<!-- ============ el armador ============ -->
+<section class="sec tool" id="armar">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <div class="eyebrow">Armá tu DTF</div>
+      <h2>Tu lienzo, <span class="g-hi">a tu manera</span></h2>
+      <p class="lead">Sumá diseños, ajustá el tamaño y acomodalos. El lienzo mide 57 cm de ancho y 1 metro de largo, y lo podés alargar si necesitás más.</p>
+    </div>
+
+    <div class="editor" id="editor" data-tab="lib" data-r>
+      <div class="tabs-m" id="tabsM">
+        <button class="chip on" data-tab="lib" type="button">Diseños</button>
+        <button class="chip" data-tab="aju" type="button">Ajustes</button>
+      </div>
+
+      <aside class="lib" id="lib" data-lenis-prevent>
+        <div class="sec-t">Diseños</div>
+        <input class="inp" id="qLib" type="search" placeholder="Buscar diseño" autocomplete="off">
+        <div class="chips-f" id="cats"></div>
+        <div class="items" id="items"></div>
+        <div class="hint" id="libVacio" hidden>No encontramos diseños con eso.</div>
+        <label class="up">
+          <b>Subir mi diseño</b>
+          <small>PNG, JPG, WEBP o SVG. Mejor PNG con fondo transparente.</small>
+          <input type="file" id="upFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple>
+        </label>
+        <div class="hint">Tocá un diseño para sumarlo al lienzo, o arrastralo hasta donde lo quieras.</div>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="tools">
+          <div class="grp">
+            <button class="btn btn-ghost sm" id="bUndo" type="button" title="Deshacer (Ctrl+Z)">Deshacer</button>
+            <button class="btn btn-ghost sm" id="bRedo" type="button" title="Rehacer (Ctrl+Y)">Rehacer</button>
+          </div>
+          <div class="grp">
+            <button class="btn btn-ghost sm" id="bZm" type="button" aria-label="Alejar">−</button>
+            <button class="btn btn-ghost sm" id="bFit" type="button">Ver todo</button>
+            <button class="btn btn-ghost sm" id="bZp" type="button" aria-label="Acercar">+</button>
+          </div>
+          <div class="grp" id="bgChips">
+            <span class="hint">Vista sobre:</span>
+            <button class="chip-f on" data-bg="check" type="button">Transparente</button>
+            <button class="chip-f" data-bg="white" type="button">Blanca</button>
+            <button class="chip-f" data-bg="black" type="button">Negra</button>
+            <button class="chip-f" data-bg="gray" type="button">Gris</button>
+          </div>
+          <div class="grp full-only"><button class="btn btn-ghost sm" id="bFull" type="button">Pantalla completa</button></div>
+        </div>
+        <div class="stage" id="stage" data-lenis-prevent>
+          <div id="sheetbox">
+            <div id="wl">57 CM</div>
+            <div id="rl"></div>
+            <div id="sheet" class="bg-check"><canvas id="c"></canvas><div id="grid"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="insp" id="insp" data-lenis-prevent>
+        <div class="sec-t">Lienzo</div>
+        <div class="fld">
+          <label for="largo">Largo del lienzo (cm)</label>
+          <div class="num"><input class="inp" id="largo" type="number" inputmode="decimal" min="100" max="500" step="10" value="100"><span>mín. 100</span></div>
+          <div class="hint">El rollo mide 60 cm y se imprimen 57 cm de ancho. El largo mínimo es 1 metro y podés pedir más.</div>
+        </div>
+        <button class="btn btn-line sm" id="bMasMetro" type="button">Sumar 1 metro</button>
+        <button class="btn btn-line sm" id="bAjustaLargo" type="button">Ajustar al largo usado</button>
+        <button class="btn btn-line sm" id="bAuto" type="button">Acomodar todo solo</button>
+
+        <div id="avisos" style="display:flex;flex-direction:column;gap:8px"></div>
+
+        <div class="sec-t" style="margin-top:6px">Diseño elegido</div>
+        <div id="selVacio" class="hint">Tocá un diseño del lienzo para cambiarle el tamaño.</div>
+        <div id="selBox" hidden style="display:flex;flex-direction:column;gap:12px">
+          <div id="selNom" style="font-weight:700"></div>
+          <div class="row2">
+            <div class="fld"><label for="selW">Ancho (cm)</label><input class="inp" id="selW" type="number" inputmode="decimal" step="0.1" min="0.5"></div>
+            <div class="fld"><label for="selH">Alto (cm)</label><input class="inp" id="selH" type="number" inputmode="decimal" step="0.1" min="0.5"></div>
+          </div>
+          <label class="lk"><input type="checkbox" id="selLock" checked> Mantener proporción</label>
+          <div class="acts">
+            <button class="btn btn-ghost sm" id="aDup" type="button">Duplicar</button>
+            <button class="btn btn-ghost sm" id="aRot" type="button">Girar 90°</button>
+            <button class="btn btn-ghost sm" id="aFlip" type="button">Espejar</button>
+            <button class="btn btn-ghost sm" id="aCenter" type="button">Centrar</button>
+          </div>
+          <div class="fld">
+            <label for="nCop">Repetir este diseño</label>
+            <div class="num"><input class="inp" id="nCop" type="number" inputmode="numeric" min="1" max="200" value="4"><span>veces</span><button class="btn btn-ghost sm" id="aCop" type="button">Repetir</button></div>
+            <button class="btn btn-ghost sm" id="aFill" type="button">Llenar el lienzo con este diseño</button>
+          </div>
+          <button class="btn bad sm" id="aDel" type="button">Eliminar</button>
+        </div>
+        <div class="hint" style="margin-top:auto">Atajos en compu: Supr borra, Ctrl+D duplica, flechas mueven, Ctrl+Z deshace.</div>
+      </aside>
+
+      <div class="bar" id="bar">
+        <span>Lienzo <b id="sLienzo">57 × 100 cm</b></span>
+        <span>Largo usado <b id="sUsado">0 cm</b></span>
+        <span>A imprimir <b id="sMetros">1 metro</b></span>
+        <span>Diseños <b id="sCant">0</b></span>
+        <span class="sp"></span>
+        <button class="btn btn-fill sm" id="bEnviar" type="button">Enviar a presupuesto</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ajustes -->
-  <aside class="insp" id="insp">
-    <div class="sec-t">Lienzo</div>
-    <div class="fld">
-      <label for="largo">Largo del lienzo (cm)</label>
-      <div class="num"><input class="inp" id="largo" type="number" inputmode="decimal" min="10" max="100" step="5" value="100"><span>de 100</span></div>
-      <div class="hint">El rollo mide 60 cm y se imprime hasta 57 cm de ancho. Largo máximo: 1 metro.</div>
+<!-- ============ datos ============ -->
+<section class="sec" id="datos">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <div class="eyebrow">Lo que tenés que saber</div>
+      <h2>Medidas <span class="g-hi">claras</span></h2>
     </div>
-    <button class="btn btn-line sm" id="bAjustaLargo" type="button">Ajustar al largo usado</button>
-    <button class="btn btn-line sm" id="bAuto" type="button">Acomodar todo solo</button>
-
-    <div id="avisos" style="display:flex;flex-direction:column;gap:8px"></div>
-
-    <div class="sec-t" style="margin-top:6px">Diseño elegido</div>
-    <div id="selVacio" class="hint">Tocá un diseño del lienzo para cambiarle el tamaño.</div>
-    <div id="selBox" hidden style="display:flex;flex-direction:column;gap:12px">
-      <div id="selNom" style="font-weight:700"></div>
-      <div class="row2">
-        <div class="fld"><label for="selW">Ancho (cm)</label><input class="inp" id="selW" type="number" inputmode="decimal" step="0.1" min="0.5"></div>
-        <div class="fld"><label for="selH">Alto (cm)</label><input class="inp" id="selH" type="number" inputmode="decimal" step="0.1" min="0.5"></div>
-      </div>
-      <label class="lk"><input type="checkbox" id="selLock" checked> Mantener proporción</label>
-      <div class="acts">
-        <button class="btn btn-ghost sm" id="aDup" type="button">Duplicar</button>
-        <button class="btn btn-ghost sm" id="aRot" type="button">Girar 90°</button>
-        <button class="btn btn-ghost sm" id="aFlip" type="button">Espejar</button>
-        <button class="btn btn-ghost sm" id="aCenter" type="button">Centrar</button>
-      </div>
-      <div class="fld">
-        <label for="nCop">Repetir este diseño</label>
-        <div class="num"><input class="inp" id="nCop" type="number" inputmode="numeric" min="1" max="200" value="4"><span>veces</span><button class="btn btn-ghost sm" id="aCop" type="button">Repetir</button></div>
-        <button class="btn btn-ghost sm" id="aFill" type="button">Llenar el lienzo con este diseño</button>
-      </div>
-      <button class="btn bad sm" id="aDel" type="button">Eliminar</button>
+    <div class="facts">
+      <div class="fact" data-r><b class="big"><span data-n="57">57</span><small> cm</small></b><h3>Ancho imprimible</h3><p>El rollo mide 60 cm. Los 3 cm que sobran son márgenes de seguridad.</p></div>
+      <div class="fact" data-r style="--d:.08s"><b class="big"><span data-n="1">1</span><small> m</small></b><h3>Largo mínimo</h3><p>El DTF se vende por metro. Si necesitás más, alargás el lienzo.</p></div>
+      <div class="fact" data-r style="--d:.16s"><b class="big">PDF</b><h3>Archivo listo</h3><p>Sale a tamaño real y con cada diseño en su calidad original.</p></div>
+      <div class="fact" data-r style="--d:.24s"><b class="big">WhatsApp</b><h3>Seguimiento</h3><p>Ahí te pasamos el presupuesto, el alias de pago y confirmamos el comprobante.</p></div>
     </div>
-    <div class="hint" style="margin-top:auto">Atajos en compu: Supr borra, Ctrl+D duplica, flechas mueven, Ctrl+Z deshace.</div>
-  </aside>
+  </div>
+</section>
+
+<!-- ============ preguntas ============ -->
+<section class="sec" id="preguntas">
+  <div class="wrap narrow">
+    <div class="sec-head" data-r>
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Antes de <span class="g-hi">armarlo</span></h2>
+    </div>
+    <div class="faq" data-r>
+      <details><summary>¿Qué es el DTF?</summary><p>Es una impresión sobre un film especial. Después de imprimir, el cliente corta cada diseño y lo aplica con transferencia térmica, generalmente sobre tela.</p></details>
+      <details><summary>¿Cómo se vende?</summary><p>Por metro. El ancho imprimible es de 57 cm y el mínimo es 1 metro. En ese metro entran todos los diseños que quieras.</p></details>
+      <details><summary>¿Puedo subir mis propios diseños?</summary><p>Sí. Podés subir PNG, JPG, WEBP o SVG. Lo mejor es un PNG con fondo transparente y buena resolución, porque la calidad de la impresión depende de eso.</p></details>
+      <details><summary>¿Qué pasa cuando lo envío?</summary><p>Nos llega tu lienzo por WhatsApp. Te pasamos el presupuesto y el alias para pagar, y cuando nos mandás el comprobante lo imprimimos.</p></details>
+      <details><summary>¿Cuál me conviene descargar, PDF o PNG?</summary><p>El PDF. Lleva cada diseño en su calidad original y a tamaño real. El PNG sirve para mostrarlo o guardarlo, y en el celular sale con menos resolución.</p></details>
+      <details><summary>¿Puedo pedir más de un metro?</summary><p>Sí. En el armador, sumá metros al lienzo y seguí acomodando tus diseños.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ cierre ============ -->
+<section class="cta">
+  <div class="wrap cta-in" data-r>
+    <h2>Tu lienzo, <span class="g-hi">listo para imprimir</span></h2>
+    <p class="lead">Armalo en unos minutos y mandanos el archivo.</p>
+    <a href="#armar" data-go class="btn btn-fill">Armá tu DTF</a>
+  </div>
+</section>
 </main>
 
-<div class="bar" id="bar">
-  <span>Lienzo <b id="sLienzo">57 × 100 cm</b></span>
-  <span>Largo usado <b id="sUsado">0 cm</b></span>
-  <span>Diseños <b id="sCant">0</b></span>
-  <span class="sp"></span>
-  <button class="btn btn-fill sm" id="bEnviar" type="button">Enviar a presupuesto</button>
-</div>
+<footer>
+  <div class="wrap ft">
+    <div class="brand"><img data-imp-logo src="img/grafic-logo.png" alt=""><span data-imp-nombre>Imprenta Grafic</span></div>
+    <p class="ft-l" data-imp-lema>Dándolo todo. Tus ideas impresas.</p>
+    <a class="btn btn-line sm" id="ftWsp" href="#" rel="noopener">Escribinos por WhatsApp</a>
+    <div class="copy">© <span id="yr"></span> Imprenta Grafic y The Print Club. Sitio hecho por iNGENIA.</div>
+  </div>
+</footer>
 
-<!-- envío -->
-<div class="ov" id="ov">
+<!-- ============ envío ============ -->
+<div class="ov" id="ov" data-lenis-prevent>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="oTit">
     <button class="x" id="oX" type="button" aria-label="Cerrar">✕</button>
     <h2 id="oTit">Enviar a presupuesto</h2>
@@ -331,428 +328,13 @@ textarea.inp{padding:10px 14px;min-height:72px;resize:vertical}
 <div class="busy" id="busy"><div class="spin"></div><span id="busyT">Armando tu archivo…</span></div>
 <div class="toast" id="toast"></div>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="vendor/fabric.min.js"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
-<script>
-(function(){
-'use strict';
-/* ================= CONFIGURACIÓN ================= */
-var W = 570;                 // ancho imprimible en mm (rollo 60 cm, 57 imprimibles)
-var L_MAX = 1000;            // largo máximo en mm
-var GAP = 5;                 // separación entre diseños (mm)
-var IMPRENTAS = {
-  grafic:{nombre:'Imprenta Grafic', corto:'Grafic Imprenta', wsp:'5493424210379', logo:'img/grafic-logo.png', color:'#A94097', icono:'icono.png'},
-  tpc:{nombre:'The Print Club', corto:'The Print Club', wsp:'5493424210379', logo:'img/tpc-logo.png', color:'#C9A227', icono:'icono.png'}   // TODO: confirmar el WhatsApp de The Print Club
-};
-var L = L_MAX;               // largo actual del lienzo en mm
-var zoomMode = 'fit', Z = 1;
-var imp = null;
-
-function $(s){return document.querySelector(s)}
-function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
-function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var toastT;
-function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},3200)}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function cm(mm){return Math.round(mm)/10}
-function fmtCm(mm){return (Math.round(mm)/10).toString().replace('.',',')}
-function numIn(el){var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:NaN}
-
-/* ================= imprenta (tema) ================= */
-function elegir(id){
-  if(!IMPRENTAS[id])return;
-  imp=id; var c=IMPRENTAS[id];
-  document.documentElement.setAttribute('data-i',id==='tpc'?'tpc':'');
-  $('#bLogo').src=c.logo; $('#bName').textContent=c.nombre;
-  document.title='Armá tu DTF — '+c.nombre;
-  document.querySelector('meta[name=theme-color]').setAttribute('content',id==='tpc'?'#0a0a0a':'#000000');
-  lsSet('dtf_imprenta',id);
-  aplicarColorControles();
-  $('#portada').classList.add('off');
-}
-function aplicarColorControles(){
-  var cs=getComputedStyle(document.documentElement), a=(cs.getPropertyValue('--acc')||'#A94097').trim();
-  var P=fabric.Object.prototype;
-  P.cornerColor=a; P.borderColor=a; P.cornerStrokeColor='#ffffff'; P.cornerStyle='circle'; P.transparentCorners=false;
-  P.cornerSize=window.matchMedia('(pointer:coarse)').matches?22:13; P.borderScaleFactor=2; P.padding=0; P.snapAngle=5; P.snapThreshold=4;
-  P.lockUniScaling=true; P.touchCornerSize=40;
-  canvas.getObjects().forEach(function(o){o.set({cornerColor:a,borderColor:a})}); canvas.requestRenderAll();
-}
-
-/* ================= lienzo ================= */
-var canvas = new fabric.Canvas('c',{preserveObjectStacking:true,selection:true,stopContextMenu:true,fireRightClick:false,enableRetinaScaling:true,backgroundColor:null});
-var extraProps=['dtfNombre','vector','nat'];
-
-function aplicarZoom(){
-  var st=$('#stage'), pad=window.innerWidth<900?54:70;
-  var fitW=(st.clientWidth-pad-10)/W, fitH=(st.clientHeight-52)/L;
-  if(zoomMode==='fit')Z=Math.max(.08,Math.min(fitW,fitH));
-  else if(zoomMode==='width')Z=Math.max(.08,fitW);
-  Z=Math.min(Z,4);
-  canvas.setZoom(Z);
-  canvas.setDimensions({width:Math.round(W*Z),height:Math.round(L*Z)});
-  var sh=$('#sheet'); sh.style.width=Math.round(W*Z)+'px'; sh.style.height=Math.round(L*Z)+'px'; sh.style.setProperty('--z',Z);
-  var h='';for(var k=0;k*100<=L;k++)h+='<span style="top:'+(k*100*Z)+'px">'+(k*10)+'</span>';
-  $('#rl').innerHTML=h; $('#rl').style.height=Math.round(L*Z)+'px';
-  canvas.calcOffset(); canvas.requestRenderAll();
-}
-window.addEventListener('resize',function(){aplicarZoom()});
-
-/* ===== geometría ===== */
-function rectOf(o){o.setCoords();var r=o.getBoundingRect(true,true);return {l:r.left,t:r.top,w:r.width,h:r.height}}
-function objs(){return canvas.getObjects()}
-function hits(a,b,gap){return !(a.l+a.w+gap<=b.l||b.l+b.w+gap<=a.l||a.t+a.h+gap<=b.t||b.t+b.h+gap<=a.t)}
-function findSpot(w,h,ignore){
-  var occ=objs().filter(function(o){return ignore.indexOf(o)<0}).map(rectOf);
-  for(var y=0;y+h<=L+0.01;y+=5){
-    for(var x=0;x+w<=W+0.01;x+=5){
-      var r={l:x,t:y,w:w,h:h},ok=true;
-      for(var i=0;i<occ.length;i++){if(hits(r,occ[i],GAP)){ok=false;
-        // saltar al final del bloque ocupado para ir más rápido
-        var nx=occ[i].l+occ[i].w+GAP; if(nx>x+5)x=Math.ceil(nx/5)*5-5; break}}
-      if(ok)return {x:x,y:y};
-    }
-  }
-  return null;
-}
-function moveBBoxTo(o,x,y){var r=rectOf(o);o.left+=x-r.l;o.top+=y-r.t;o.setCoords()}
-function usado(){var m=0;objs().forEach(function(o){var r=rectOf(o);m=Math.max(m,r.t+r.h)});return Math.min(m,L_MAX*5)}
-
-/* ===== alta de diseños ===== */
-function rasterSVG(url,max){
-  return fetch(url).then(function(r){return r.blob()}).then(function(b){
-    return new Promise(function(res,rej){
-      var u=URL.createObjectURL(b), im=new Image();
-      im.onload=function(){
-        var w=im.naturalWidth||800,h=im.naturalHeight||800,k=max/Math.max(w,h);
-        var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
-        c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-        c.toBlob(function(bb){res(URL.createObjectURL(bb))},'image/png');
-      };
-      im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('svg'))};
-      im.src=u;
-    });
-  });
-}
-function srcListo(url,esSvg){return esSvg?rasterSVG(url,2400).then(function(u){return {url:u,vector:true}}):Promise.resolve({url:url,vector:false})}
-
-function addImagen(url,nombre,opt){
-  opt=opt||{};
-  return new Promise(function(resolve,reject){
-    fabric.Image.fromURL(url,function(img){
-      if(!img||!img.width){reject(new Error('img'));return}
-      var natW=img._element.naturalWidth||img.width, natH=img._element.naturalHeight||img.height;
-      var ratio=natW/natH, wmm=opt.wmm||Math.min(100,Math.max(30,natW<300?natW/10:100));
-      var hmm=wmm/ratio; if(hmm>180){hmm=180;wmm=hmm*ratio}
-      img.set({dtfNombre:nombre,vector:!!opt.vector,nat:natW,originX:'left',originY:'top',left:0,top:0});
-      img.scaleToWidth(wmm,true);
-      var spot=opt.at||findSpot(wmm,hmm,[]);
-      canvas.add(img);
-      if(opt.cx!=null){moveBBoxTo(img,Math.max(0,Math.min(W-wmm,opt.cx-wmm/2)),Math.max(0,opt.cy-hmm/2))}
-      else if(spot)moveBBoxTo(img,spot.x,spot.y);
-      else {moveBBoxTo(img,0,0);toast('No hay lugar libre: movelo o agrandá el lienzo.')}
-      if(!opt.silent){canvas.setActiveObject(img)}
-      canvas.requestRenderAll();resolve(img);
-    },{crossOrigin:'anonymous'});
-  });
-}
-function addDiseno(d,opt){
-  return srcListo(d.src,/\.svg(\?|$)/i.test(d.src)).then(function(s){
-    opt=opt||{};opt.vector=s.vector;return addImagen(s.url,d.nombre,opt);
-  }).catch(function(){toast('No se pudo cargar ese diseño.')});
-}
-
-/* ===== biblioteca ===== */
-var DIS=[], catSel='Todos', qLib='';
-function pintarLib(){
-  var cats=['Todos'].concat(DIS.cats||[]);
-  $('#cats').innerHTML=cats.map(function(c){return '<button type="button" class="chip'+(c===catSel?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-  var q=qLib.trim().toLowerCase();
-  var lista=(DIS.list||[]).filter(function(d){return (catSel==='Todos'||d.cat===catSel)&&(!q||d.nombre.toLowerCase().indexOf(q)>=0||d.cat.toLowerCase().indexOf(q)>=0)});
-  $('#items').innerHTML=lista.map(function(d){return '<button type="button" class="it'+(d.oscuro?' dark':'')+'" draggable="true" data-id="'+esc(d.id)+'" title="'+esc(d.nombre)+'"><img src="'+esc(d.src)+'" alt="'+esc(d.nombre)+'" loading="lazy"><small>'+esc(d.nombre)+'</small></button>'}).join('');
-  $('#libVacio').hidden=lista.length>0;
-}
-function byId(id){return (DIS.list||[]).filter(function(d){return d.id===id})[0]}
-$('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;catSel=b.dataset.c;pintarLib()});
-$('#qLib').addEventListener('input',function(){qLib=this.value;pintarLib()});
-$('#items').addEventListener('click',function(e){var b=e.target.closest('.it');if(!b)return;var d=byId(b.dataset.id);if(d){addDiseno(d);if(window.innerWidth<900)window.scrollTo({top:0,behavior:'smooth'})}});
-$('#items').addEventListener('dragstart',function(e){var b=e.target.closest('.it');if(!b)return;e.dataTransfer.setData('text/plain',b.dataset.id);e.dataTransfer.effectAllowed='copy'});
-var stageEl=$('#stage');
-stageEl.addEventListener('dragover',function(e){e.preventDefault();stageEl.classList.add('dropping')});
-stageEl.addEventListener('dragleave',function(){stageEl.classList.remove('dropping')});
-stageEl.addEventListener('drop',function(e){
-  e.preventDefault();stageEl.classList.remove('dropping');
-  var id=e.dataTransfer.getData('text/plain'),d=byId(id);
-  if(e.dataTransfer.files&&e.dataTransfer.files.length){subirArchivos(e.dataTransfer.files,e);return}
-  if(!d)return;
-  var r=$('#sheet').getBoundingClientRect();
-  addDiseno(d,{cx:(e.clientX-r.left)/Z,cy:(e.clientY-r.top)/Z});
-});
-function subirArchivos(files,ev){
-  Array.prototype.slice.call(files).forEach(function(f){
-    if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)){toast('Ese archivo no sirve. Usá PNG, JPG, WEBP o SVG.');return}
-    var u=URL.createObjectURL(f), nom=f.name.replace(/\.[^.]+$/,'');
-    srcListo(u,f.type==='image/svg+xml').then(function(s){return addImagen(s.url,nom,{vector:s.vector})}).catch(function(){toast('No se pudo abrir ese archivo.')});
-  });
-}
-$('#upFile').addEventListener('change',function(){subirArchivos(this.files);this.value=''});
-
-/* ===== selección / ajustes ===== */
-function sel(){var a=canvas.getActiveObject();return a}
-var uiT=null;
-function refrescar(){ if(uiT)return; uiT=requestAnimationFrame(function(){uiT=null;pintarSel();pintarEstado()}) }
-function pintarSel(){
-  var a=sel(), box=$('#selBox'), vacio=$('#selVacio');
-  if(!a){box.hidden=true;vacio.hidden=false;return}
-  box.hidden=false;vacio.hidden=true;
-  var multi=a.type==='activeSelection';
-  $('#selNom').textContent=multi?(a.size()+' diseños elegidos'):(a.dtfNombre||'Diseño');
-  var r=rectOf(a);
-  var wE=$('#selW'),hE=$('#selH');
-  if(document.activeElement!==wE)wE.value=cm(multi?r.w:a.getScaledWidth());
-  if(document.activeElement!==hE)hE.value=cm(multi?r.h:a.getScaledHeight());
-  [wE,hE,$('#selLock'),$('#aRot'),$('#aFlip'),$('#aCop'),$('#aFill'),$('#nCop')].forEach(function(e){e.disabled=multi});
-}
-function pintarEstado(){
-  var u=usado(), n=objs().length;
-  $('#sLienzo').textContent='57 × '+fmtCm(L)+' cm';
-  $('#sUsado').textContent=fmtCm(u)+' cm';
-  $('#sCant').textContent=n;
-  var av=[], fuera=[], solap=0, baja=[], bs=objs().map(function(o){return {o:o,r:rectOf(o)}});
-  bs.forEach(function(x,i){
-    var r=x.r; if(r.l<-1||r.t<-1||r.l+r.w>W+1||r.t+r.h>L+1)fuera.push(x.o);
-    for(var j=i+1;j<bs.length;j++){if(hits(r,bs[j].r,-1))solap++}
-    if(!x.o.vector&&x.o.nat){var dpi=x.o.nat/(x.o.getScaledWidth()/25.4);if(dpi<130)baja.push(x.o)}
-  });
-  if(fuera.length)av.push('<div class="warn"><span>'+(fuera.length===1?'1 diseño se sale del lienzo y se va a cortar.':fuera.length+' diseños se salen del lienzo y se van a cortar.')+'<button type="button" id="bDentro">Traerlos adentro</button></span></div>');
-  if(baja.length)av.push('<div class="warn info"><span>'+(baja.length===1?'1 imagen tiene poca calidad':baja.length+' imágenes tienen poca calidad')+' para ese tamaño y puede salir pixelada. Probá achicarla o subir una más grande.</span></div>');
-  if(solap)av.push('<div class="warn info"><span>'+(solap===1?'1 par de diseños se toca o se superpone.':solap+' pares de diseños se tocan o se superponen.')+' Si lo hiciste a propósito, está bien.</span></div>');
-  $('#avisos').innerHTML=av.join('');
-  $('#bUndo').disabled=hIdx<=0;$('#bRedo').disabled=hIdx>=hist.length-1;
-}
-$('#avisos').addEventListener('click',function(e){if(e.target.id==='bDentro'){traerAdentro()}});
-function traerAdentro(){
-  objs().forEach(function(o){var r=rectOf(o),nx=Math.min(Math.max(r.l,0),Math.max(0,W-r.w)),ny=Math.min(Math.max(r.t,0),Math.max(0,L-r.h));if(nx!==r.l||ny!==r.t)moveBBoxTo(o,nx,ny)});
-  canvas.requestRenderAll();guardarHist();refrescar();
-}
-['selection:created','selection:updated','selection:cleared','object:moving','object:scaling','object:rotating','object:modified','object:added','object:removed'].forEach(function(ev){canvas.on(ev,refrescar)});
-
-function setSize(dim,val){
-  var a=sel();if(!a||a.type==='activeSelection'||!isFinite(val)||val<=0)return;
-  var mm=Math.min(val*10,2000), lock=$('#selLock').checked, wmm=a.getScaledWidth(), hmm=a.getScaledHeight();
-  if(dim==='w'){
-    if(lock)a.scaleToWidth(mm,true);else a.set('scaleX',a.scaleX*mm/wmm);
-  }else{
-    if(lock)a.scaleToHeight(mm,true);else a.set('scaleY',a.scaleY*mm/hmm);
-  }
-  a.lockUniScaling=false; a.setCoords();canvas.requestRenderAll();refrescar();
-}
-function liga(id,dim){var e=$(id);e.addEventListener('input',function(){var v=numIn(e);if(isFinite(v))setSize(dim,v);var a=sel();if(a&&$('#selLock').checked){var o=dim==='w'?$('#selH'):$('#selW');o.value=cm(dim==='w'?a.getScaledHeight():a.getScaledWidth())}});e.addEventListener('change',guardarHist)}
-liga('#selW','w');liga('#selH','h');
-
-function selObjs(){var a=sel();if(!a)return [];return a.type==='activeSelection'?a.getObjects().slice():[a]}
-function clonar(lista,offset){
-  return Promise.all(lista.map(function(o){return new Promise(function(res){
-    var r0=rectOf(o);
-    o.clone(function(c){
-      var gr=o.group; // dentro de ActiveSelection las coordenadas son relativas
-      c.set({dtfNombre:o.dtfNombre,vector:o.vector,nat:o.nat});
-      res({c:c,o:o});
-    },extraProps);
-  })}));
-}
-function duplicar(){
-  var lista=selObjs();if(!lista.length)return;
-  canvas.discardActiveObject();
-  clonar(lista).then(function(rs){
-    var nuevos=[];
-    rs.forEach(function(p){
-      var r=rectOf(p.o),c=p.c; canvas.add(c);
-      // ubicar la copia: al lado o en un lugar libre; si no hay, corrida 10 mm
-      var spot=lista.length===1?findSpot(r.w,r.h,[c]):null;
-      if(spot)moveBBoxTo(c,spot.x,spot.y);else moveBBoxTo(c,r.l+10,r.t+10);
-      nuevos.push(c);
-    });
-    if(nuevos.length===1)canvas.setActiveObject(nuevos[0]);
-    else canvas.setActiveObject(new fabric.ActiveSelection(nuevos,{canvas:canvas}));
-    canvas.requestRenderAll();guardarHist();
-  });
-}
-function repetir(n){
-  var a=sel();if(!a||a.type==='activeSelection')return;
-  var r=rectOf(a),hecho=0,chain=Promise.resolve();
-  for(var i=0;i<n;i++){chain=chain.then(function(){return new Promise(function(res){
-    var spot=findSpot(r.w,r.h,[]);if(!spot){res(false);return}
-    a.clone(function(c){c.set({dtfNombre:a.dtfNombre,vector:a.vector,nat:a.nat});canvas.add(c);moveBBoxTo(c,spot.x,spot.y);hecho++;res(true)},extraProps);
-  }).then(function(ok){if(!ok)throw 'fin'})})}
-  chain.catch(function(){}).then(function(){
-    canvas.requestRenderAll();guardarHist();
-    toast(hecho===n?'Listo: sumé '+hecho+' copias.':(hecho?'Entraron '+hecho+' copias; no hay más lugar.':'No hay lugar libre para más copias.'));
-  });
-}
-function eliminar(){
-  var l=selObjs();if(!l.length)return;canvas.discardActiveObject();l.forEach(function(o){canvas.remove(o)});canvas.requestRenderAll();guardarHist();
-}
-function girar(){var a=sel();if(!a||a.type==='activeSelection')return;var r=rectOf(a),cx=r.l+r.w/2,cy=r.t+r.h/2;a.rotate(((a.angle||0)+90)%360);a.setCoords();var r2=rectOf(a);moveBBoxTo(a,Math.max(0,cx-r2.w/2),Math.max(0,cy-r2.h/2));canvas.requestRenderAll();guardarHist();refrescar()}
-function espejar(){var a=sel();if(!a||a.type==='activeSelection')return;a.set('flipX',!a.flipX);canvas.requestRenderAll();guardarHist()}
-function centrar(){var l=selObjs();if(!l.length)return;var a=sel(),r=rectOf(a);moveBBoxTo(a,(W-r.w)/2,r.t);canvas.requestRenderAll();guardarHist();refrescar()}
-$('#aDup').onclick=duplicar;$('#aDel').onclick=eliminar;$('#aRot').onclick=girar;$('#aFlip').onclick=espejar;$('#aCenter').onclick=centrar;
-$('#aCop').onclick=function(){var n=parseInt($('#nCop').value,10);if(!(n>=1))n=1;repetir(Math.min(n,200))};
-$('#aFill').onclick=function(){repetir(200)};
-
-function acomodar(){
-  var l=objs().slice();if(!l.length)return;
-  canvas.discardActiveObject();
-  var items=l.map(function(o){return {o:o,r:rectOf(o)}}).sort(function(a,b){return b.r.h-a.r.h||b.r.w-a.r.w});
-  var x=0,y=0,rowH=0,sobra=0;
-  items.forEach(function(it){
-    if(x>0&&x+it.r.w>W){x=0;y+=rowH+GAP;rowH=0}
-    moveBBoxTo(it.o,x,y);
-    if(y+it.r.h>L+0.5)sobra++;
-    x+=it.r.w+GAP;rowH=Math.max(rowH,it.r.h);
-  });
-  canvas.requestRenderAll();guardarHist();refrescar();
-  toast(sobra?'Acomodé todo, pero '+sobra+' no entra en '+fmtCm(L)+' cm de largo.':'Acomodé todo. Revisalo y ajustá lo que quieras.');
-}
-$('#bAuto').onclick=acomodar;
-function setLargo(mm){
-  mm=Math.max(100,Math.min(L_MAX,Math.round(mm/5)*5));L=mm;$('#largo').value=cm(mm);aplicarZoom();refrescar();
-}
-$('#largo').addEventListener('change',function(){var v=numIn(this);if(isFinite(v))setLargo(v*10);else this.value=cm(L)});
-$('#bAjustaLargo').onclick=function(){var u=usado();if(!u){toast('Todavía no pusiste ningún diseño.');return}setLargo(Math.ceil(u/50)*50)};
-
-/* ===== zoom / fondo ===== */
-$('#bFit').onclick=function(){zoomMode='fit';aplicarZoom()};
-$('#bZp').onclick=function(){zoomMode='manual';Z=Math.min(4,Z*1.25);aplicarZoomManual()};
-$('#bZm').onclick=function(){zoomMode='manual';Z=Math.max(.08,Z/1.25);aplicarZoomManual()};
-function aplicarZoomManual(){var Z0=Z;aplicarZoomValor(Z0)}
-function aplicarZoomValor(z){
-  Z=z;canvas.setZoom(Z);canvas.setDimensions({width:Math.round(W*Z),height:Math.round(L*Z)});
-  var sh=$('#sheet');sh.style.width=Math.round(W*Z)+'px';sh.style.height=Math.round(L*Z)+'px';sh.style.setProperty('--z',Z);
-  var h='';for(var k=0;k*100<=L;k++)h+='<span style="top:'+(k*100*Z)+'px">'+(k*10)+'</span>';
-  $('#rl').innerHTML=h;canvas.calcOffset();canvas.requestRenderAll();
-}
-$('#bgChips').addEventListener('click',function(e){var b=e.target.closest('[data-bg]');if(!b)return;$$('#bgChips .chip').forEach(function(c){c.classList.toggle('on',c===b)});$('#sheet').className='bg-'+b.dataset.bg});
-
-/* ===== deshacer / rehacer ===== */
-var hist=[], hIdx=-1, cargandoH=false, hT=null;
-function snap(){return JSON.stringify(canvas.toJSON(extraProps))}
-function guardarHist(){
-  if(cargandoH)return;
-  clearTimeout(hT);hT=setTimeout(function(){
-    var s=snap();if(hist[hIdx]===s)return;
-    hist=hist.slice(0,hIdx+1);hist.push(s);if(hist.length>40)hist.shift();hIdx=hist.length-1;refrescar();
-  },200);
-}
-function irHist(i){
-  if(i<0||i>=hist.length)return;cargandoH=true;hIdx=i;canvas.discardActiveObject();
-  canvas.loadFromJSON(hist[i],function(){cargandoH=false;aplicarColorControles();canvas.renderAll();refrescar()});
-}
-$('#bUndo').onclick=function(){clearTimeout(hT);var s=snap();if(hist[hIdx]!==s){hist=hist.slice(0,hIdx+1);hist.push(s);hIdx=hist.length-1}irHist(hIdx-1)};
-$('#bRedo').onclick=function(){irHist(hIdx+1)};
-canvas.on('object:modified',guardarHist);canvas.on('object:added',guardarHist);canvas.on('object:removed',guardarHist);
-
-/* ===== teclado ===== */
-document.addEventListener('keydown',function(e){
-  var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
-  var a=sel(),k=e.key,ctrl=e.ctrlKey||e.metaKey;
-  if(ctrl&&(k==='z'||k==='Z')){e.preventDefault();$('#bUndo').click();return}
-  if(ctrl&&(k==='y'||k==='Y')){e.preventDefault();$('#bRedo').click();return}
-  if(!a)return;
-  if(k==='Delete'||k==='Backspace'){e.preventDefault();eliminar()}
-  else if(ctrl&&(k==='d'||k==='D')){e.preventDefault();duplicar()}
-  else if(/^Arrow/.test(k)){e.preventDefault();var s=e.shiftKey?10:1;a.set({left:a.left+(k==='ArrowRight'?s:k==='ArrowLeft'?-s:0),top:a.top+(k==='ArrowDown'?s:k==='ArrowUp'?-s:0)});a.setCoords();canvas.requestRenderAll();guardarHist();refrescar()}
-});
-
-/* ================= exportar ================= */
-function esMovil(){return window.matchMedia('(pointer:coarse)').matches}
-function busy(on,t){$('#busy').classList.toggle('on',!!on);if(t)$('#busyT').textContent=t}
-function nextFrame(){return new Promise(function(r){setTimeout(r,30)})}
-function nombreArchivo(ext){
-  var n=($('#cNom').value||'').trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-').slice(0,30);
-  return 'DTF-'+(n?n+'-':'')+'57x'+fmtCm(L).replace(',','_')+'cm.'+ext;
-}
-function buildPDF(){
-  canvas.discardActiveObject();canvas.renderAll();
-  var jsPDF=window.jspdf.jsPDF;
-  var doc=new jsPDF({orientation:'p',unit:'mm',format:[W,L],compress:true});
-  var lista=objs().slice(),i=0;
-  function paso(){
-    if(i>=lista.length)return Promise.resolve();
-    var o=lista[i++];
-    busy(true,'Armando tu archivo… '+i+' de '+lista.length);
-    return nextFrame().then(function(){
-      var r=rectOf(o), srcPpm=o.nat?o.nat/(o.getScaledWidth()):Infinity;     // píxeles por mm que tiene la imagen original
-      var ppm=Math.min(300/25.4,Math.max(2,srcPpm));
-      var maxPx=40e6;if(r.w*ppm*r.h*ppm>maxPx)ppm=Math.sqrt(maxPx/(r.w*r.h));
-      if(o.vector)ppm=Math.min(300/25.4,ppm);
-      var el=o.toCanvasElement({multiplier:ppm,enableRetinaScaling:false});
-      doc.addImage(el,'PNG',r.l,r.t,r.w,r.h,undefined,'FAST');
-      el.width=el.height=1;
-    }).then(paso);
-  }
-  return paso().then(function(){busy(false);return doc.output('blob')});
-}
-function buildPNG(){
-  canvas.discardActiveObject();
-  var maxA=esMovil()?15e6:64e6, ppm=Math.min(300/25.4,Math.sqrt(maxA/(W*L)),15000/Math.max(W,L));
-  var z0=Z,w0=canvas.getWidth(),h0=canvas.getHeight();
-  canvas.setZoom(1);canvas.setDimensions({width:W,height:L});
-  var data=canvas.toDataURL({format:'png',multiplier:ppm,enableRetinaScaling:false});
-  canvas.setZoom(z0);canvas.setDimensions({width:w0,height:h0});canvas.requestRenderAll();
-  return fetch(data).then(function(r){return r.blob()});
-}
-function bajar(blob,nombre){
-  var a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=nombre;document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);
-}
-function abrirEnvio(){
-  if(!objs().length){toast('Primero sumá algún diseño al lienzo.');return}
-  var c=IMPRENTAS[imp]||IMPRENTAS.grafic, u=usado();
-  $('#oTit').textContent='Enviar a '+c.nombre;
-  $('#oRes').textContent='Tu lienzo: 57 × '+fmtCm(L)+' cm · usás '+fmtCm(u)+' cm de largo · '+objs().length+' diseños.';
-  var nom=lsGet('dtf_nombre');if(nom&&!$('#cNom').value)$('#cNom').value=nom;
-  $('#oPasos').innerHTML='';
-  $('#ov').classList.add('on');
-}
-function mensaje(){
-  var c=IMPRENTAS[imp]||IMPRENTAS.grafic, n=($('#cNom').value||'').trim(), nota=($('#cNota').value||'').trim();
-  return 'Hola '+c.corto+'! '+(n?'Soy '+n+'. ':'')+'Armé mi lienzo de DTF: 57 x '+fmtCm(L)+' cm (uso '+fmtCm(usado())+' cm de largo, '+objs().length+' diseños). Te mando el archivo para el presupuesto y la impresión.'+(nota?'\nAclaraciones: '+nota:'');
-}
-$('#bEnviar').onclick=abrirEnvio;$('#bEnviarTop').onclick=abrirEnvio;
-$('#oX').onclick=function(){$('#ov').classList.remove('on')};
-$('#ov').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
-$('#cNom').addEventListener('change',function(){lsSet('dtf_nombre',this.value.trim())});
-$('#oPdf').onclick=function(){buildPDF().then(function(b){bajar(b,nombreArchivo('pdf'));toast('Listo, se descargó el PDF.')}).catch(function(e){busy(false);toast('No se pudo armar el PDF.');console.error(e)})};
-$('#oPng').onclick=function(){busy(true,'Armando tu PNG…');nextFrame().then(buildPNG).then(function(b){busy(false);bajar(b,nombreArchivo('png'));toast('Listo, se descargó el PNG.')}).catch(function(e){busy(false);toast('No se pudo armar el PNG.');console.error(e)})};
-$('#oWsp').onclick=function(){
-  var c=IMPRENTAS[imp]||IMPRENTAS.grafic, url='https://wa.me/'+c.wsp+'?text='+encodeURIComponent(mensaje());
-  lsSet('dtf_nombre',($('#cNom').value||'').trim());
-  buildPDF().then(function(b){
-    var file=new File([b],nombreArchivo('pdf'),{type:'application/pdf'});
-    if(esMovil()&&navigator.canShare&&navigator.canShare({files:[file]})){
-      return navigator.share({files:[file],text:mensaje()}).catch(function(e){if(e&&e.name==='AbortError')return;throw e});
-    }
-    bajar(b,file.name);
-    $('#oPasos').innerHTML='<li>Se descargó tu archivo PDF.</li><li>Se abre WhatsApp con el mensaje listo.</li><li>Tocá el clip y adjuntá el PDF que se descargó.</li><li>Mandalo y listo: te pasamos el presupuesto.</li>';
-    setTimeout(function(){window.location.href=url},900);
-  }).catch(function(e){busy(false);toast('No se pudo armar el archivo.');console.error(e)});
-};
-
-/* ================= pestañas del celular ================= */
-$('#tabsM').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;document.body.setAttribute('data-tab',b.dataset.tab);$$('#tabsM .chip').forEach(function(c){c.classList.toggle('on',c===b)})});
-
-/* ================= arranque ================= */
-$$('[data-pick]').forEach(function(b){b.onclick=function(){elegir(b.dataset.pick)}});
-$('#bCambiar').onclick=function(){$('#portada').classList.remove('off')};
-fetch('disenos.json').then(function(r){return r.json()}).then(function(j){DIS={list:j.disenos||[],cats:j.categorias||[]};pintarLib()}).catch(function(){$('#libVacio').hidden=false;$('#libVacio').textContent='No se pudieron cargar los diseños. Podés subir el tuyo.'});
-setLargo(L_MAX);
-guardarHist();
-var q=new URLSearchParams(location.search).get('i')||lsGet('dtf_imprenta');
-if(q&&IMPRENTAS[q]){elegir(q)}else{aplicarColorControles()}
-window.__dtf={canvas:canvas,add:addDiseno,addImagen:addImagen,buildPDF:buildPDF,buildPNG:buildPNG,acomodar:acomodar,usado:usado,setLargo:setLargo,get Z(){return Z}};
-})();
-</script>
+<script src="js/config.js"></script>
+<script src="js/dtf.js?v=2"></script>
+<script src="js/web.js?v=2"></script>
 </body>
 </html>
