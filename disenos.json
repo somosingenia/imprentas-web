@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "categorias": [
+  "Deportes",
+  "Estrellas",
+  "Frases",
+  "Fuego y rayos",
+  "Naturaleza"
+ ],
+ "disenos": [
+  {
+   "id": "est-1",
+   "nombre": "Estrella dorada",
+   "cat": "Estrellas",
+   "src": "disenos/est-1.svg",
+   "w": 400,
+   "h": 400
+  },
+  {
+   "id": "est-2",
+   "nombre": "Tres estrellas",
+   "cat": "Estrellas",
+   "src": "disenos/est-2.svg",
+   "w": 600,
+   "h": 220
+  },
+  {
+   "id": "est-3",
+   "nombre": "Estrella violeta",
+   "cat": "Estrellas",
+   "src": "disenos/est-3.svg",
+   "w": 400,
+   "h": 400
+  },
+  {
+   "id": "fra-1",
+   "nombre": "Dándolo todo",
+   "cat": "Frases",
+   "src": "disenos/fra-1.svg",
+   "w": 800,
+   "h": 300
+  },
+  {
+   "id": "fra-2",
+   "nombre": "Hecho con onda",
+   "cat": "Frases",
+   "src": "disenos/fra-2.svg",
+   "w": 700,
+   "h": 260
+  },
+  {
+   "id": "fra-3",
+   "nombre": "Sin límites",
+   "cat": "Frases",
+   "src": "disenos/fra-3.svg",
+   "w": 700,
+   "h": 240
+  },
+  {
+   "id": "fue-1",
+   "nombre": "Llama",
+   "cat": "Fuego y rayos",
+   "src": "disenos/fue-1.svg",
+   "w": 300,
+   "h": 420
+  },
+  {
+   "id": "fue-2",
+   "nombre": "Rayo",
+   "cat": "Fuego y rayos",
+   "src": "disenos/fue-2.svg",
+   "w": 300,
+   "h": 460
+  },
+  {
+   "id": "dep-1",
+   "nombre": "Pelota de fútbol",
+   "cat": "Deportes",
+   "src": "disenos/dep-1.svg",
+   "w": 400,
+   "h": 400
+  },
+  {
+   "id": "dep-2",
+   "nombre": "Copa",
+   "cat": "Deportes",
+   "src": "disenos/dep-2.svg",
+   "w": 360,
+   "h": 460
+  },
+  {
+   "id": "dep-3",
+   "nombre": "Escudo genérico",
+   "cat": "Deportes",
+   "src": "disenos/dep-3.svg",
+   "w": 360,
+   "h": 440
+  },
+  {
+   "id": "nat-1",
+   "nombre": "Luna y montaña",
+   "cat": "Naturaleza",
+   "src": "disenos/nat-1.svg",
+   "w": 500,
+   "h": 400
+  },
+  {
+   "id": "nat-2",
+   "nombre": "Flor",
+   "cat": "Naturaleza",
+   "src": "disenos/nat-2.svg",
+   "w": 400,
+   "h": 400
+  }
+ ]
+}

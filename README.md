@@ -1,2 +1,3 @@
 # imprentas-web
-Web de The Print Club y Grafic con el armador de DTF
+
+Web de Imprenta Grafic y The Print Club. Hoy: armador de DTF (Armá tu DTF).
