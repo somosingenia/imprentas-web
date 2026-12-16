@@ -244,3 +244,14 @@ input[type=checkbox]{accent-color:var(--acc)}
 .eyebrow .eb-t{min-width:0;overflow-wrap:anywhere}
 .sc-ok{max-width:calc(100% - 8px);width:auto;white-space:normal;text-align:center;justify-content:center}
 body{overflow-x:clip}
+/* portada: centrar sin cortar el contenido cuando no entra (scroll completo) */
+#portada{align-items:flex-start;justify-content:center}
+.pt-in{margin-block:auto}
+@media(max-width:40em),(max-height:50em){
+.pt-sub{margin-bottom:20px}
+#portada h1{margin:10px 0 8px}
+.pt-cards{gap:14px}
+.pt-card{padding:18px 18px 18px;gap:8px;border-radius:22px}
+.pt-logo{height:64px}
+.pt-card .go{margin-top:4px}
+}
