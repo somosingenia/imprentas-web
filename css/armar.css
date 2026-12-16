@@ -18,3 +18,5 @@ html.entra .veil{display:flex}
   .ar-back span{display:none}
   .ar-back{padding:0 10px}
 }
+
+img.veil-t{height:clamp(90px,24vh,220px);width:auto;max-width:70vw;object-fit:contain;filter:brightness(0);padding:0}

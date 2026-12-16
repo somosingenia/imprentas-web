@@ -209,3 +209,4 @@ footer{border-top:1px solid var(--line);padding:46px 0 calc(40px + var(--safe-b)
 @media(max-width:600px){.eyebrow{letter-spacing:.16em;font-size:.7rem;gap:10px}.eyebrow::before{width:22px}}
 .grow{position:fixed;z-index:200;background:var(--grad);display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;box-shadow:0 0 60px color-mix(in srgb,var(--acc) 60%,transparent)}
 .grow-t{opacity:0;font-family:var(--ff-h);font-weight:900;font-size:clamp(1.8rem,6vw,3.6rem);text-transform:uppercase;letter-spacing:.04em;color:#000;white-space:nowrap}
+img.grow-t{height:clamp(90px,24vh,220px);width:auto;max-width:70vw;object-fit:contain;filter:brightness(0);padding:0}

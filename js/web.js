@@ -57,7 +57,7 @@ function irAArmar(a){
   if(lenis)lenis.stop();
   var r=a.getBoundingClientRect(),rad=getComputedStyle(a).borderRadius;
   var f=document.createElement('div');f.className='grow';
-  f.innerHTML='<span class="grow-t">Armá tu DTF</span>';
+  f.innerHTML='<img class="grow-t" alt="" src="'+(IMP[d.getAttribute('data-i')]||IMP.grafic).logo+'">';
   f.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+(parseFloat(rad)>0?rad:'999px');
   document.body.appendChild(f);
   var t=G.timeline({onComplete:function(){location.href=url}});
