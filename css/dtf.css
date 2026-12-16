@@ -143,3 +143,7 @@ input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
 .dd-o:hover{background:rgba(255,255,255,.07)}
 .dd-o.on{background:var(--grad);color:#000;font-weight:700}
 .dd-o.on small{color:#000}
+
+/* medida en vivo */
+.medida{position:absolute;z-index:8;padding:6px 12px;border-radius:999px;background:var(--grad);color:#000;font:800 12px var(--ff-h);letter-spacing:.03em;white-space:nowrap;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 20px color-mix(in srgb,var(--acc) 45%,transparent);transform:translateX(-50%)}
+.medida[hidden]{display:none}
