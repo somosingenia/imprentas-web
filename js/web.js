@@ -49,6 +49,31 @@ $('#bCambiar').addEventListener('click',function(){
 });
 $('#yr').textContent=new Date().getFullYear();
 
+/* ---------- ir al armador: el botón crece hasta llenar la pantalla ---------- */
+function irAArmar(a){
+  var url='armar.html';
+  if(quieto||!G){location.href=url;return}
+  try{sessionStorage.setItem('dtf_trans','1')}catch(e){}
+  if(lenis)lenis.stop();
+  var r=a.getBoundingClientRect(),rad=getComputedStyle(a).borderRadius;
+  var f=document.createElement('div');f.className='grow';
+  f.innerHTML='<span class="grow-t">Armá tu DTF</span>';
+  f.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+(parseFloat(rad)>0?rad:'999px');
+  document.body.appendChild(f);
+  var t=G.timeline({onComplete:function(){location.href=url}});
+  t.to(f,{left:0,top:0,width:window.innerWidth,height:window.innerHeight,borderRadius:0,duration:.85,ease:'power3.inOut'},0);
+  t.fromTo(f.firstChild,{opacity:0,y:18},{opacity:1,y:0,duration:.35,ease:'power3.out'},.5);
+}
+$$('[data-armar]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();irAArmar(a);
+  });
+});
+window.addEventListener('pageshow',function(e){
+  if(e.persisted){$$('.grow').forEach(function(x){x.remove()});if(lenis)lenis.start()}
+});
+
 /* ---------- navegación ---------- */
 $$('[data-go]').forEach(function(a){
   a.addEventListener('click',function(e){

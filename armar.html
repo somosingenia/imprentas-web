@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-i="grafic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Armá tu lienzo DTF</title>
+<meta name="description" content="Armá tu lienzo de DTF: elegí diseños, ponelos en el tamaño que quieras y mandalo para que lo imprimamos.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image:width" content="1200"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* piel y animaciones: se deciden antes de pintar para que no haya saltos */
+(function(){
+  var d=document.documentElement,i=null;
+  try{var q=new URLSearchParams(location.search).get('i');i=(q==='grafic'||q==='tpc')?q:localStorage.getItem('dtf_imprenta')}catch(e){}
+  if(i==='grafic'||i==='tpc'){d.setAttribute('data-i',i);d.setAttribute('data-elegida','1')}
+  var quieto=false;try{quieto=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]quieto=1/.test(location.search)}catch(e){}
+  d.classList.add(quieto?'quieto':'anim');
+  try{if(!quieto&&sessionStorage.getItem('dtf_trans')==='1')d.classList.add('entra')}catch(e){}
+  if(!d.getAttribute('data-elegida'))d.setAttribute('data-elegida','1');
+})();
+</script>
+<link rel="stylesheet" href="css/web.css?v=4">
+<link rel="stylesheet" href="css/dtf.css?v=3">
+<link rel="stylesheet" href="css/armar.css?v=1">
+</head>
+<body class="armar-pg">
+<div class="veil" id="veil" aria-hidden="true"><span class="veil-t">Armá tu DTF</span></div>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="ar-top" id="arTop">
+  <a class="ar-back" id="arBack" href="index.html" aria-label="Volver a la web"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Volver</span></a>
+  <div class="brand"><img data-imp-logo src="img/grafic-logo.png" alt=""><span data-imp-nombre>Imprenta Grafic</span></div>
+  <div class="ar-tit">Armá tu DTF</div>
+</header>
+
+<main class="ar-main">
+  <div class="editor page" id="editor" data-tab="lib">
+    <div class="tabs-m" id="tabsM">
+      <button class="chip on" data-tab="lib" type="button">Diseños</button>
+      <button class="chip" data-tab="aju" type="button">Ajustes</button>
+    </div>
+
+    <aside class="lib" id="lib" data-lenis-prevent>
+      <div class="sec-t">Diseños</div>
+      <input class="inp" id="qLib" type="search" placeholder="Buscar diseño" autocomplete="off">
+      <div class="chips-f" id="cats"></div>
+      <div class="items" id="items"></div>
+      <div class="hint" id="libVacio" hidden>No encontramos diseños con eso.</div>
+      <label class="up">
+        <b>Subir mi diseño</b>
+        <small>PNG, JPG, WEBP o SVG. Mejor PNG con fondo transparente.</small>
+        <input type="file" id="upFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple>
+      </label>
+      <div class="hint">Tocá un diseño para sumarlo al lienzo, o arrastralo hasta donde lo quieras.</div>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="tools">
+        <div class="grp">
+          <button class="btn btn-ghost sm" id="bUndo" type="button" title="Deshacer (Ctrl+Z)">Deshacer</button>
+          <button class="btn btn-ghost sm" id="bRedo" type="button" title="Rehacer (Ctrl+Y)">Rehacer</button>
+        </div>
+        <div class="grp">
+          <button class="btn btn-ghost sm" id="bZm" type="button" aria-label="Alejar">−</button>
+          <button class="btn btn-ghost sm" id="bFit" type="button">Ver todo</button>
+          <button class="btn btn-ghost sm" id="bZp" type="button" aria-label="Acercar">+</button>
+        </div>
+        <div class="grp" id="bgChips">
+          <span class="hint">Vista sobre:</span>
+          <button class="chip-f on" data-bg="check" type="button">Transparente</button>
+          <button class="chip-f" data-bg="white" type="button">Blanca</button>
+          <button class="chip-f" data-bg="black" type="button">Negra</button>
+          <button class="chip-f" data-bg="gray" type="button">Gris</button>
+        </div>
+        <div class="grp full-only" hidden><button class="btn btn-ghost sm" id="bFull" type="button">Pantalla completa</button></div>
+      </div>
+      <div class="stage" id="stage" data-lenis-prevent>
+        <div id="sheetbox">
+          <div id="wl">57 CM</div>
+          <div id="rl"></div>
+          <div id="sheet" class="bg-check"><canvas id="c"></canvas><div id="grid"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="insp" id="insp" data-lenis-prevent>
+      <div class="sec-t">Lienzo</div>
+      <div class="fld">
+        <label for="largo">Largo del lienzo (cm)</label>
+        <div class="num"><input class="inp" id="largo" type="number" inputmode="decimal" min="100" max="500" step="10" value="100"><span>mín. 100</span></div>
+        <div class="hint">El rollo mide 60 cm y se imprimen 57 cm de ancho. El largo mínimo es 1 metro y podés pedir más.</div>
+      </div>
+      <button class="btn btn-line sm" id="bMasMetro" type="button">Sumar 1 metro</button>
+      <button class="btn btn-line sm" id="bAjustaLargo" type="button">Ajustar al largo usado</button>
+      <button class="btn btn-line sm" id="bAuto" type="button">Acomodar todo solo</button>
+
+      <div id="avisos" style="display:flex;flex-direction:column;gap:8px"></div>
+
+      <div class="sec-t" style="margin-top:6px">Diseño elegido</div>
+      <div id="selVacio" class="hint">Tocá un diseño del lienzo para cambiarle el tamaño.</div>
+      <div id="selBox" hidden style="display:flex;flex-direction:column;gap:12px">
+        <div id="selNom" style="font-weight:700"></div>
+        <div class="row2">
+          <div class="fld"><label for="selW">Ancho (cm)</label><input class="inp" id="selW" type="number" inputmode="decimal" step="0.1" min="0.5"></div>
+          <div class="fld"><label for="selH">Alto (cm)</label><input class="inp" id="selH" type="number" inputmode="decimal" step="0.1" min="0.5"></div>
+        </div>
+        <label class="lk"><input type="checkbox" id="selLock" checked> Mantener proporción</label>
+        <div class="acts">
+          <button class="btn btn-ghost sm" id="aDup" type="button">Duplicar</button>
+          <button class="btn btn-ghost sm" id="aRot" type="button">Girar 90°</button>
+          <button class="btn btn-ghost sm" id="aFlip" type="button">Espejar</button>
+          <button class="btn btn-ghost sm" id="aCenter" type="button">Centrar</button>
+        </div>
+        <div class="fld">
+          <label for="nCop">Repetir este diseño</label>
+          <div class="num"><input class="inp" id="nCop" type="number" inputmode="numeric" min="1" max="200" value="4"><span>veces</span><button class="btn btn-ghost sm" id="aCop" type="button">Repetir</button></div>
+          <button class="btn btn-ghost sm" id="aFill" type="button">Llenar el lienzo con este diseño</button>
+        </div>
+        <button class="btn bad sm" id="aDel" type="button">Eliminar</button>
+      </div>
+      <div class="hint" style="margin-top:auto">Atajos en compu: Supr borra, Ctrl+D duplica, flechas mueven, Ctrl+Z deshace.</div>
+    </aside>
+
+    <div class="bar" id="bar">
+      <span>Lienzo <b id="sLienzo">57 × 100 cm</b></span>
+      <span>Largo usado <b id="sUsado">0 cm</b></span>
+      <span>A imprimir <b id="sMetros">1 metro</b></span>
+      <span>Diseños <b id="sCant">0</b></span>
+      <span class="sp"></span>
+      <button class="btn btn-fill sm" id="bEnviar" type="button">Enviar a presupuesto</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ envío ============ -->
+<div class="ov" id="ov" data-lenis-prevent>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="oTit">
+    <button class="x" id="oX" type="button" aria-label="Cerrar">✕</button>
+    <h2 id="oTit">Enviar a presupuesto</h2>
+    <div class="hint" id="oRes"></div>
+    <div class="fld"><label for="cNom">Tu nombre</label><input class="inp" id="cNom" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <div class="fld"><label for="cNota">Aclaraciones (opcional)</label><textarea class="inp" id="cNota" placeholder="Cantidad de metros, fecha que lo necesitás, etc."></textarea></div>
+    <button class="btn btn-fill" id="oWsp" type="button">Mandar por WhatsApp</button>
+    <ol class="steps" id="oPasos"></ol>
+    <div class="row2">
+      <button class="btn btn-line sm" id="oPdf" type="button">Descargar PDF</button>
+      <button class="btn btn-line sm" id="oPng" type="button">Descargar PNG</button>
+    </div>
+    <div class="hint">El PDF es el mejor para imprimir: lleva cada diseño en su calidad original y a tamaño real (57 cm de ancho).</div>
+  </div>
+</div>
+<div class="busy" id="busy"><div class="spin"></div><span id="busyT">Armando tu archivo…</span></div>
+<div class="toast" id="toast"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/fabric.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/dtf.js?v=3"></script>
+<script src="js/armar.js?v=1"></script>
+</body>
+</html>
