@@ -426,6 +426,22 @@ $('#oWsp').onclick=function(){
   }).catch(function(e){busy(false);toast('No se pudo armar el archivo.');console.error(e)});
 };
 
+/* ================= contadores con − y + ================= */
+$$('input[type=number].inp').forEach(function(el){
+  var w=document.createElement('div');w.className='stp';el.parentNode.insertBefore(w,el);
+  function mk(t,d,l){
+    var b=document.createElement('button');b.type='button';b.className='stp-b';b.textContent=t;b.setAttribute('aria-label',l);
+    var rep=null,hold=null;
+    function paso(){try{d<0?el.stepDown():el.stepUp()}catch(e){}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+    function stop(){clearTimeout(hold);clearInterval(rep)}
+    b.addEventListener('pointerdown',function(e){if(e.button)return;paso();hold=setTimeout(function(){rep=setInterval(paso,80)},420)});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)});
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();paso()}});
+    return b;
+  }
+  w.appendChild(mk('\u2212',-1,'Restar'));w.appendChild(el);w.appendChild(mk('+',1,'Sumar'));
+});
+
 /* ================= pestañas del celular ================= */
 $('#tabsM').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;$('#editor').setAttribute('data-tab',b.dataset.tab);$$('#tabsM .chip').forEach(function(c){c.classList.toggle('on',c===b)})});
 
