@@ -61,8 +61,9 @@ function irAArmar(a){
   f.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+(parseFloat(rad)>0?rad:'999px');
   document.body.appendChild(f);
   var t=G.timeline({onComplete:function(){location.href=url}});
-  t.to(f,{left:0,top:0,width:window.innerWidth,height:window.innerHeight,borderRadius:0,duration:.85,ease:'power3.inOut'},0);
-  t.fromTo(f.firstChild,{opacity:0,y:18},{opacity:1,y:0,duration:.35,ease:'power3.out'},.5);
+  t.to(f,{left:0,top:0,width:window.innerWidth,height:window.innerHeight,duration:.85,ease:'power3.inOut'},0);
+  t.to(f,{borderRadius:0,duration:.5,ease:'power2.out'},0);
+  t.fromTo(f.firstChild,{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:'power3.out'},.4);
 }
 $$('[data-armar]').forEach(function(a){
   a.addEventListener('click',function(e){

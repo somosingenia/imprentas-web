@@ -27,10 +27,9 @@ else{
   G.set('.stage-wrap',{opacity:0,y:24});G.set('.bar',{y:40,opacity:0});G.set('.tabs-m',{opacity:0});
   var t0=0;
   if(venia){
-    tl.fromTo('.veil-t',{opacity:0,y:18},{opacity:1,y:0,duration:.35,ease:'power3.out'},0);
-    tl.to('.veil-t',{opacity:0,y:-14,duration:.25,ease:'power2.in'},.5);
-    tl.fromTo(veil,{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:.8,ease:'power3.inOut'},.55);
-    t0=.75;
+    tl.to('.veil-t',{opacity:0,scale:.92,duration:.3,ease:'power2.in'},.3);
+    tl.fromTo(veil,{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:.8,ease:'power3.inOut'},.4);
+    t0=.6;
   }
   tl.to('.ar-top',{yPercent:0,opacity:1,duration:.6,ease:'power3.out'},t0);
   tl.to('.stage-wrap',{opacity:1,y:0,duration:.7,ease:'power3.out'},t0+.08);
