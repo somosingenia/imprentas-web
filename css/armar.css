@@ -11,9 +11,9 @@ html.entra .veil{display:flex}
 .ar-top .brand img{height:32px}
 .ar-tit{font-family:var(--ff-h);font-weight:800;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2)}
 .ar-main{flex:1;min-height:0;display:flex;flex-direction:column}
-.editor.page{height:calc(100dvh - 58px);border-radius:0;border:0;box-shadow:none;background:transparent}
+.editor.page{height:calc(100dvh - 64px);border-radius:0;border:0;box-shadow:none;background:transparent}
 @media(max-width:899px){
-  .editor.page{height:auto;min-height:calc(100dvh - 58px)}
+  .editor.page{height:auto;min-height:calc(100dvh - 64px)}
   .ar-tit{display:none}
   .ar-back span{display:none}
   .ar-back{padding:0 10px}

@@ -27,7 +27,7 @@ function aplicarColorControles(){
   var cs=getComputedStyle(document.documentElement), a=(cs.getPropertyValue('--acc')||'#A94097').trim();
   var P=fabric.Object.prototype;
   P.cornerColor=a; P.borderColor=a; P.cornerStrokeColor='#ffffff'; P.cornerStyle='circle'; P.transparentCorners=false;
-  P.cornerSize=window.matchMedia('(pointer:coarse)').matches?22:13; P.borderScaleFactor=2; P.padding=0; P.snapAngle=5; P.snapThreshold=4;
+  P.cornerSize=13;P.touchCornerSize=34; P.borderScaleFactor=2; P.padding=0; P.snapAngle=5; P.snapThreshold=4;
   P.lockUniScaling=true; P.touchCornerSize=40;
   canvas.getObjects().forEach(function(o){o.set({cornerColor:a,borderColor:a})}); canvas.requestRenderAll();
 }

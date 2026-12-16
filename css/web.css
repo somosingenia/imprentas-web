@@ -210,3 +210,17 @@ footer{border-top:1px solid var(--line);padding:46px 0 calc(40px + var(--safe-b)
 .grow{position:fixed;z-index:200;background:var(--grad);display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;box-shadow:0 0 60px color-mix(in srgb,var(--acc) 60%,transparent)}
 .grow-t{opacity:0;font-family:var(--ff-h);font-weight:900;font-size:clamp(1.8rem,6vw,3.6rem);text-transform:uppercase;letter-spacing:.04em;color:#000;white-space:nowrap}
 img.grow-t{height:clamp(90px,24vh,220px);width:auto;max-width:70vw;object-fit:contain;filter:brightness(0);padding:0}
+
+/* ---------- barras de desplazamiento con la estética de la web ---------- */
+html{scrollbar-color:color-mix(in srgb,var(--acc) 70%,#000) transparent}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--acc) 70%,#000) transparent}
+@supports selector(::-webkit-scrollbar){
+  *{scrollbar-width:auto;scrollbar-color:auto}
+  ::-webkit-scrollbar{width:12px;height:12px;background:transparent}
+  ::-webkit-scrollbar-track{background:transparent;margin:6px}
+  ::-webkit-scrollbar-thumb{border-radius:999px;border:3px solid transparent;background:linear-gradient(180deg,var(--acc),var(--acc2)) padding-box;min-height:44px;opacity:.9}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--acc-hi),var(--acc2)) padding-box;border-width:2px}
+  ::-webkit-scrollbar-corner{background:transparent}
+  html::-webkit-scrollbar{width:14px;background:var(--bg)}
+  html::-webkit-scrollbar-track{margin:0;background:color-mix(in srgb,var(--bg) 92%,#fff)}
+}
