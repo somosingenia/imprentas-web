@@ -168,3 +168,11 @@ input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
 .insp .fld .stp{flex:1 1 100%}
 .insp .stp-b{width:2rem;min-width:32px}
 .insp .stp .inp{padding:0 2px}
+
+/* celular: la barra de abajo va en dos filas para que "Enviar a presupuesto" siempre se vea */
+@media(max-width:56.1875em){
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));overflow:visible;white-space:normal;font-size:.8rem}
+  .bar .sp{display:none}
+  .editor,.editor.page{overflow:clip}
+  .bar #bEnviar{grid-column:1/-1;width:100%;justify-content:center;margin-top:6px;min-height:46px;font-size:.9rem}
+}
