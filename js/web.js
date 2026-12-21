@@ -44,9 +44,9 @@ $$('.pt-card').forEach(function(b){
   b.addEventListener('focus',function(){$('#portada').dataset.hover=h});
   b.addEventListener('mouseleave',function(){$('#portada').dataset.hover=''});
 });
-$('#bCambiar').addEventListener('click',function(){
+$$('[data-cambiar]').forEach(function(b){b.addEventListener('click',function(){
   d.removeAttribute('data-elegida');if(lenis){lenis.stop();lenis.scrollTo(0,{immediate:true})}else window.scrollTo(0,0);
-});
+})});
 $('#yr').textContent=new Date().getFullYear();
 
 /* ---------- ir al armador: el botón crece hasta llenar la pantalla ---------- */
