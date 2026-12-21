@@ -45,8 +45,11 @@ $$('.pt-card').forEach(function(b){
   b.addEventListener('mouseleave',function(){$('#portada').dataset.hover=''});
 });
 $$('[data-cambiar]').forEach(function(b){b.addEventListener('click',function(){
-  d.removeAttribute('data-elegida');if(lenis){lenis.stop();lenis.scrollTo(0,{immediate:true})}else window.scrollTo(0,0);
+  try{localStorage.removeItem('dtf_imprenta')}catch(e){}
+  location.href='index.html?elegir=1';
 })});
+window.addEventListener('pageshow',function(){try{history.scrollRestoration='manual'}catch(e){}});
+window.addEventListener('load',function(){if(!location.hash){window.scrollTo(0,0);if(lenis)lenis.scrollTo(0,{immediate:true})}});
 $('#yr').textContent=new Date().getFullYear();
 
 /* ---------- ir al armador: el botón crece hasta llenar la pantalla ---------- */

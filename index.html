@@ -23,13 +23,19 @@
 /* piel y animaciones: se deciden antes de pintar para que no haya saltos */
 (function(){
   var d=document.documentElement,i=null;
-  try{var q=new URLSearchParams(location.search).get('i');i=(q==='grafic'||q==='tpc')?q:localStorage.getItem('dtf_imprenta')}catch(e){}
+  try{history.scrollRestoration='manual'}catch(e){}
+  try{window.scrollTo(0,0)}catch(e){}
+  try{
+    var sp=new URLSearchParams(location.search);
+    if(sp.get('elegir')){localStorage.removeItem('dtf_imprenta')}
+    else{var q=sp.get('i');i=(q==='grafic'||q==='tpc')?q:localStorage.getItem('dtf_imprenta')}
+  }catch(e){}
   if(i==='grafic'||i==='tpc'){d.setAttribute('data-i',i);d.setAttribute('data-elegida','1');try{localStorage.setItem('dtf_imprenta',i)}catch(e){}}
   var quieto=false;try{quieto=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]quieto=1/.test(location.search)}catch(e){}
   d.classList.add(quieto?'quieto':'anim');
 })();
 </script>
-<link rel="stylesheet" href="css/web.css?v=13">
+<link rel="stylesheet" href="css/web.css?v=14">
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -70,7 +76,7 @@
       <a href="#preguntas" data-go>Preguntas</a>
     </nav>
     <div class="hd-r">
-      <button class="btn btn-ghost sm" id="bCambiar" data-cambiar type="button">Cambiar imprenta</button>
+      <button class="btn btn-line sm" id="bCambiar" data-cambiar type="button">Cambiar imprenta</button>
       <a class="btn btn-fill sm" href="armar.html" data-armar>Armá tu DTF</a>
     </div>
   </div>
@@ -194,8 +200,8 @@
   <div class="wrap ft">
     <div class="brand"><img data-imp-logo src="img/grafic-logo.png" alt=""><span data-imp-nombre>Imprenta Grafic</span></div>
     <p class="ft-l" data-imp-lema>Dándolo todo. Tus ideas impresas.</p>
-    <a class="btn btn-line sm" id="ftWsp" href="#" rel="noopener">Escribinos por WhatsApp</a>
-    <button class="btn btn-ghost sm" data-cambiar type="button">Cambiar imprenta</button>
+    <a class="btn btn-fill sm" id="ftWsp" href="#" rel="noopener">Escribinos por WhatsApp</a>
+    <button class="btn btn-fill sm" data-cambiar type="button">Cambiar imprenta</button>
     <div class="copy">© <span id="yr"></span> Imprenta Grafic y The Print Club. Sitio hecho por iNGENIA.</div>
   </div>
 </footer>
@@ -204,6 +210,6 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/config.js"></script>
-<script src="js/web.js?v=5"></script>
+<script src="js/web.js?v=6"></script>
 </body>
 </html>
