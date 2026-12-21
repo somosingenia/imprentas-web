@@ -431,7 +431,7 @@ function buildPDF(){
     }).then(paso);
   }
   return paso().then(function(){
-    doc.setDrawColor(255,0,255);doc.setLineWidth(0.3);
+    doc.setDrawColor(0,0,0);doc.setLineWidth(0.3);
     cortes.forEach(function(c){
       var p=c.pl.map(function(q){return [c.x+q[0]*c.k,c.y+q[1]*c.k]});
       var rel=[];for(var t=1;t<p.length;t++)rel.push([p[t][0]-p[t-1][0],p[t][1]-p[t-1][1]]);
