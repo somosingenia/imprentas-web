@@ -486,8 +486,9 @@ function enviarWsp(compartir){
     setTimeout(function(){window.location.href=url},900);
   }).catch(function(e){busy(false);toast('No se pudo armar el archivo.');console.error(e)});
 }
-$('#oWsp').onclick=function(){enviarWsp(false)};
-var bComp=$('#oComp');if(bComp){bComp.onclick=function(){enviarWsp(true)};if(!(esMovil()&&navigator.canShare))bComp.hidden=true}
+var puedeComp=esMovil()&&!!navigator.canShare;
+$('#oWsp').onclick=function(){enviarWsp(puedeComp)};
+var bComp=$('#oComp');if(bComp){bComp.onclick=function(){enviarWsp(false)};if(!puedeComp)bComp.hidden=true}
 
 /* ================= contadores con − y + ================= */
 $$('input[type=number].inp').forEach(function(el){
