@@ -5,7 +5,7 @@ window.IMPRENTAS = {
     logo: 'img/grafic-logo.png', lema: 'Dándolo todo. Tus ideas impresas.', color: '#000000'
   },
   tpc: {
-    nombre: 'The Print Club', corto: 'The Print Club', wsp: '5493425285934',
+    nombre: 'The Print Club', corto: 'The Print Club', wsp: '5493424497718',
     logo: 'img/tpc-logo.png', lema: 'Impresiones, merch e indumentaria a pedido.', color: '#070707'
   }
 };
