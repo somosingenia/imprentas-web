@@ -488,7 +488,7 @@ function enviarWsp(compartir){
 }
 var puedeComp=esMovil()&&!!navigator.canShare;
 $('#oWsp').onclick=function(){enviarWsp(puedeComp)};
-var bComp=$('#oComp');if(bComp){bComp.onclick=function(){enviarWsp(false)};if(!puedeComp)bComp.hidden=true}
+
 
 /* ================= contadores con − y + ================= */
 $$('input[type=number].inp').forEach(function(el){
