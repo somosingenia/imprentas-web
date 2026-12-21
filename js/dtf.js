@@ -473,19 +473,21 @@ $('#ov').addEventListener('click',function(e){if(e.target===this)this.classList.
 $('#cNom').addEventListener('change',function(){lsSet('dtf_nombre',this.value.trim())});
 $('#oPdf').onclick=function(){buildPDF().then(function(b){bajar(b,nombreArchivo('pdf'));toast('Listo, se descargó el PDF.')}).catch(function(e){busy(false);toast('No se pudo armar el PDF.');console.error(e)})};
 $('#oPng').onclick=function(){busy(true,'Armando tu PNG…');nextFrame().then(buildPNG).then(function(b){busy(false);bajar(b,nombreArchivo('png'));toast('Listo, se descargó el PNG.')}).catch(function(e){busy(false);toast('No se pudo armar el PNG.');console.error(e)})};
-$('#oWsp').onclick=function(){
+function enviarWsp(compartir){
   var c=IMPRENTAS[imp()]||IMPRENTAS.grafic, url='https://wa.me/'+c.wsp+'?text='+encodeURIComponent(mensaje());
   lsSet('dtf_nombre',($('#cNom').value||'').trim());
   buildPDF().then(function(b){
     var file=new File([b],nombreArchivo('pdf'),{type:'application/pdf'});
-    if(esMovil()&&navigator.canShare&&navigator.canShare({files:[file]})){
+    if(compartir&&navigator.canShare&&navigator.canShare({files:[file]})){
       return navigator.share({files:[file],text:mensaje()}).catch(function(e){if(e&&e.name==='AbortError')return;throw e});
     }
     bajar(b,file.name);
     $('#oPasos').innerHTML='<li>Se descargó tu archivo PDF.</li><li>Se abre WhatsApp con el mensaje listo.</li><li>Tocá el clip y adjuntá el PDF que se descargó.</li><li>Mandalo y listo: te pasamos el presupuesto.</li>';
     setTimeout(function(){window.location.href=url},900);
   }).catch(function(e){busy(false);toast('No se pudo armar el archivo.');console.error(e)});
-};
+}
+$('#oWsp').onclick=function(){enviarWsp(false)};
+var bComp=$('#oComp');if(bComp){bComp.onclick=function(){enviarWsp(true)};if(!(esMovil()&&navigator.canShare))bComp.hidden=true}
 
 /* ================= contadores con − y + ================= */
 $$('input[type=number].inp').forEach(function(el){
