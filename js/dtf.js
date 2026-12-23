@@ -131,7 +131,7 @@ function pintarLib(){
     +'<div class="dd-l" role="listbox" data-lenis-prevent>'+cats.map(function(c){return '<button type="button" role="option" aria-selected="'+(c===catSel)+'" class="dd-o'+(c===catSel?' on':'')+'" data-c="'+esc(c)+'"><span>'+esc(c)+'</span><small>'+nCat(c)+'</small></button>'}).join('')+'</div>';
   var q=qLib.trim().toLowerCase();
   var lista=(DIS.list||[]).filter(function(d){return (catSel==='Todos'||d.cat===catSel)&&(!q||d.nombre.toLowerCase().indexOf(q)>=0||d.cat.toLowerCase().indexOf(q)>=0)});
-  $('#items').innerHTML=lista.map(function(d){return '<button type="button" class="it'+(d.oscuro?' dark':'')+'" draggable="true" data-id="'+esc(d.id)+'" title="'+esc(d.nombre)+'"><img src="'+esc(d.src)+'" alt="'+esc(d.nombre)+'" loading="lazy"><small>'+esc(d.nombre)+'</small></button>'}).join('');
+  $('#items').innerHTML=lista.map(function(d){return '<button type="button" class="it'+(d.oscuro?' dark':'')+'" draggable="true" data-id="'+esc(d.id)+'" title="'+esc(d.nombre)+'"><img src="'+esc(d.min||d.src)+'" alt="'+esc(d.nombre)+'" loading="lazy"><small>'+esc(d.nombre)+'</small></button>'}).join('');
   $('#libVacio').hidden=lista.length>0;
 }
 function byId(id){return (DIS.list||[]).filter(function(d){return d.id===id})[0]}
@@ -410,7 +410,15 @@ function simplificar(p,eps){
   }
   return p.filter(function(_,i){return keep[i]});
 }
-function buildPDF(){
+var pdfLib=null;
+function cargarPDF(){
+  if(window.jspdf)return Promise.resolve();
+  if(pdfLib)return pdfLib;
+  pdfLib=new Promise(function(ok,no){var s=document.createElement('script');s.src='vendor/jspdf.umd.min.js';s.onload=ok;s.onerror=function(){pdfLib=null;no(new Error('jspdf'))};document.head.appendChild(s)});
+  return pdfLib;
+}
+function buildPDF(){return cargarPDF().then(armarPDF)}
+function armarPDF(){
   canvas.discardActiveObject();canvas.renderAll();
   var jsPDF=window.jspdf.jsPDF;
   var doc=new jsPDF({orientation:'p',unit:'mm',format:[W,L],compress:true});
@@ -455,6 +463,7 @@ function bajar(blob,nombre){
   setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);
 }
 function abrirEnvio(){
+  cargarPDF().catch(function(){});
   if(!objs().length){toast('Primero sumá algún diseño al lienzo.');return}
   var c=IMPRENTAS[imp()]||IMPRENTAS.grafic, u=usado();
   $('#oTit').textContent='Enviar a '+c.nombre;

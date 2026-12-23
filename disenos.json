@@ -13,7 +13,8 @@
    "cat": "Surf y skate",
    "src": "disenos/rip-curl.png",
    "w": 1093,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/rip-curl.webp"
   },
   {
    "id": "thrasher-rombo",
@@ -21,7 +22,8 @@
    "cat": "Surf y skate",
    "src": "disenos/thrasher-rombo.png",
    "w": 426,
-   "h": 916
+   "h": 916,
+   "min": "disenos/min/thrasher-rombo.webp"
   },
   {
    "id": "vans-off-the-wall-gris",
@@ -29,7 +31,8 @@
    "cat": "Surf y skate",
    "src": "disenos/vans-off-the-wall-gris.png",
    "w": 930,
-   "h": 426
+   "h": 426,
+   "min": "disenos/min/vans-off-the-wall-gris.webp"
   },
   {
    "id": "vans-since-1966",
@@ -37,7 +40,8 @@
    "cat": "Surf y skate",
    "src": "disenos/vans-since-1966.png",
    "w": 905,
-   "h": 578
+   "h": 578,
+   "min": "disenos/min/vans-since-1966.webp"
   },
   {
    "id": "stussy",
@@ -45,7 +49,8 @@
    "cat": "Surf y skate",
    "src": "disenos/stussy.png",
    "w": 695,
-   "h": 863
+   "h": 863,
+   "min": "disenos/min/stussy.webp"
   },
   {
    "id": "vans-off-the-wall-rojo",
@@ -53,7 +58,8 @@
    "cat": "Surf y skate",
    "src": "disenos/vans-off-the-wall-rojo.png",
    "w": 974,
-   "h": 466
+   "h": 466,
+   "min": "disenos/min/vans-off-the-wall-rojo.webp"
   },
   {
    "id": "surf-playa",
@@ -61,7 +67,8 @@
    "cat": "Surf y skate",
    "src": "disenos/surf-playa.png",
    "w": 444,
-   "h": 922
+   "h": 922,
+   "min": "disenos/min/surf-playa.webp"
   },
   {
    "id": "patagonia",
@@ -69,7 +76,8 @@
    "cat": "Surf y skate",
    "src": "disenos/patagonia.png",
    "w": 474,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/patagonia.webp"
   },
   {
    "id": "vans-the-original",
@@ -77,7 +85,8 @@
    "cat": "Surf y skate",
    "src": "disenos/vans-the-original.png",
    "w": 848,
-   "h": 847
+   "h": 847,
+   "min": "disenos/min/vans-the-original.webp"
   },
   {
    "id": "quiksilver",
@@ -85,7 +94,8 @@
    "cat": "Surf y skate",
    "src": "disenos/quiksilver.png",
    "w": 1100,
-   "h": 788
+   "h": 788,
+   "min": "disenos/min/quiksilver.webp"
   },
   {
    "id": "gallo-surfer",
@@ -93,7 +103,8 @@
    "cat": "Surf y skate",
    "src": "disenos/gallo-surfer.png",
    "w": 780,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/gallo-surfer.webp"
   },
   {
    "id": "santa-cruz",
@@ -101,7 +112,8 @@
    "cat": "Surf y skate",
    "src": "disenos/santa-cruz.png",
    "w": 1100,
-   "h": 1090
+   "h": 1090,
+   "min": "disenos/min/santa-cruz.webp"
   },
   {
    "id": "marvel",
@@ -109,7 +121,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/marvel.png",
    "w": 904,
-   "h": 836
+   "h": 836,
+   "min": "disenos/min/marvel.webp"
   },
   {
    "id": "supreme",
@@ -117,7 +130,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/supreme.png",
    "w": 912,
-   "h": 344
+   "h": 344,
+   "min": "disenos/min/supreme.webp"
   },
   {
    "id": "nike-oval",
@@ -125,7 +139,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/nike-oval.png",
    "w": 874,
-   "h": 332
+   "h": 332,
+   "min": "disenos/min/nike-oval.webp"
   },
   {
    "id": "nike-script",
@@ -133,7 +148,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/nike-script.png",
    "w": 833,
-   "h": 474
+   "h": 474,
+   "min": "disenos/min/nike-script.webp"
   },
   {
    "id": "nike-swoosh",
@@ -141,7 +157,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/nike-swoosh.png",
    "w": 848,
-   "h": 346
+   "h": 346,
+   "min": "disenos/min/nike-swoosh.webp"
   },
   {
    "id": "adidas-retro",
@@ -149,7 +166,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/adidas-retro.png",
    "w": 787,
-   "h": 462
+   "h": 462,
+   "min": "disenos/min/adidas-retro.webp"
   },
   {
    "id": "boca-cabj",
@@ -157,7 +175,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/boca-cabj.png",
    "w": 958,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/boca-cabj.webp"
   },
   {
    "id": "ny-yankees",
@@ -165,7 +184,8 @@
    "cat": "Marcas y deportes",
    "src": "disenos/ny-yankees.png",
    "w": 980,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/ny-yankees.webp"
   },
   {
    "id": "marlboro-team",
@@ -173,7 +193,8 @@
    "cat": "Retro y autos",
    "src": "disenos/marlboro-team.png",
    "w": 1100,
-   "h": 256
+   "h": 256,
+   "min": "disenos/min/marlboro-team.webp"
   },
   {
    "id": "route-66",
@@ -181,7 +202,8 @@
    "cat": "Retro y autos",
    "src": "disenos/route-66.png",
    "w": 1061,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/route-66.webp"
   },
   {
    "id": "chevrolet-genuine-parts",
@@ -189,7 +211,8 @@
    "cat": "Retro y autos",
    "src": "disenos/chevrolet-genuine-parts.png",
    "w": 880,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/chevrolet-genuine-parts.webp"
   },
   {
    "id": "7up",
@@ -197,7 +220,8 @@
    "cat": "Retro y autos",
    "src": "disenos/7up.png",
    "w": 976,
-   "h": 634
+   "h": 634,
+   "min": "disenos/min/7up.webp"
   },
   {
    "id": "new-york",
@@ -205,7 +229,8 @@
    "cat": "Retro y autos",
    "src": "disenos/new-york.png",
    "w": 1099,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/new-york.webp"
   },
   {
    "id": "rust-eze",
@@ -213,7 +238,8 @@
    "cat": "Retro y autos",
    "src": "disenos/rust-eze.png",
    "w": 979,
-   "h": 843
+   "h": 843,
+   "min": "disenos/min/rust-eze.webp"
   },
   {
    "id": "ford-v8",
@@ -221,7 +247,8 @@
    "cat": "Retro y autos",
    "src": "disenos/ford-v8.png",
    "w": 940,
-   "h": 940
+   "h": 940,
+   "min": "disenos/min/ford-v8.webp"
   },
   {
    "id": "don-t-stop",
@@ -229,7 +256,8 @@
    "cat": "Frases y señales",
    "src": "disenos/don-t-stop.png",
    "w": 1100,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/don-t-stop.webp"
   },
   {
    "id": "calmate-y-tomate-un-mate",
@@ -237,7 +265,8 @@
    "cat": "Frases y señales",
    "src": "disenos/calmate-y-tomate-un-mate.png",
    "w": 923,
-   "h": 650
+   "h": 650,
+   "min": "disenos/min/calmate-y-tomate-un-mate.webp"
   },
   {
    "id": "parental-advisory",
@@ -245,7 +274,8 @@
    "cat": "Frases y señales",
    "src": "disenos/parental-advisory.png",
    "w": 1100,
-   "h": 691
+   "h": 691,
+   "min": "disenos/min/parental-advisory.webp"
   },
   {
    "id": "wasted",
@@ -253,7 +283,8 @@
    "cat": "Frases y señales",
    "src": "disenos/wasted.png",
    "w": 349,
-   "h": 1100
+   "h": 1100,
+   "min": "disenos/min/wasted.webp"
   }
  ]
 }
