@@ -27,10 +27,10 @@
   try{window.scrollTo(0,0)}catch(e){}
   try{
     var sp=new URLSearchParams(location.search);
-    if(sp.get('elegir')){localStorage.removeItem('dtf_imprenta')}
-    else{var q=sp.get('i');i=(q==='grafic'||q==='tpc')?q:localStorage.getItem('dtf_imprenta')}
+    if(sp.get('elegir')){localStorage.removeItem('dtf_imprenta');sessionStorage.removeItem('dtf_imprenta')}
+    else{var q=sp.get('i');i=(q==='grafic'||q==='tpc')?q:sessionStorage.getItem('dtf_imprenta')}
   }catch(e){}
-  if(i==='grafic'||i==='tpc'){d.setAttribute('data-i',i);d.setAttribute('data-elegida','1');try{localStorage.setItem('dtf_imprenta',i)}catch(e){}}
+  if(i==='grafic'||i==='tpc'){d.setAttribute('data-i',i);d.setAttribute('data-elegida','1');try{localStorage.setItem('dtf_imprenta',i);sessionStorage.setItem('dtf_imprenta',i)}catch(e){}}
   var quieto=false;try{quieto=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]quieto=1/.test(location.search)}catch(e){}
   d.classList.add(quieto?'quieto':'anim');
 })();
@@ -210,6 +210,6 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/config.js"></script>
-<script src="js/web.js?v=6"></script>
+<script src="js/web.js?v=7"></script>
 </body>
 </html>

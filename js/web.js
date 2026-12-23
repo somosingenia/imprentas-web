@@ -31,7 +31,7 @@ function aplicar(id){
 }
 var iniciado=false;
 function elegir(id){
-  aplicar(id);lsSet('dtf_imprenta',id);
+  aplicar(id);lsSet('dtf_imprenta',id);try{sessionStorage.setItem('dtf_imprenta',id)}catch(e){}
   d.setAttribute('data-elegida','1');
   if(lenis){lenis.scrollTo(0,{immediate:true});lenis.start()}else window.scrollTo(0,0);
   iniciar();
